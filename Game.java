@@ -11,12 +11,17 @@ import java.awt.event.KeyListener;
 import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
+import java.util.Arrays;
 import javax.imageio.ImageIO;
 import java.util.Random; 
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
+import javax.sound.sampled.FloatControl;
+import java.io.BufferedInputStream; 
+import java.io.InputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.net.URL;
 
 public class Game extends Canvas implements Runnable, KeyListener {
@@ -24,34 +29,52 @@ public class Game extends Canvas implements Runnable, KeyListener {
     public static JFrame frame;
     private boolean isRunning = true;
     public boolean isPaused = false;
-    
-    // Debug desligado para o jogo final
-    public boolean debugMode = false; 
+    public boolean debugMode = false;
     
     private final int WIDTH = 320;  
     private final int HEIGHT = 180; 
     private final int SCALE = 5;    
 
-    // IMAGENS
-    private BufferedImage[] heroIdle, heroRun, heroAttack, heroJump, heroFall, heroHit, heroDeath;
+    // --- CONFIGURAÇÕES VISUAIS ---
+    private final int SPRITE_WIDTH = 260;
+    private final int SPRITE_HEIGHT = 150;
+    private final double CHAR_SCALE = 2.0; 
+    
+    // --- CORREÇÃO DEFINITIVA DO CHÃO (JOGAR PARA BAIXO) ---
+    // Valores menores = Desenho mais para baixo
+    private final int AJUSTE_VISUAL_HERO = 75; // Reduzido de 100 para 75
+    private final int AJUSTE_VISUAL_BOSS = 10; // Reduzido de 40 para 10 (pé no chão)
+
+    // IMAGENS GERAIS
+    private BufferedImage[] heroIdle, heroRun, heroJump, heroFall, heroHit, heroDeath;
+    private BufferedImage[] heroAttack1, heroAttack2, heroAttack3;
     private BufferedImage[] currentAnim; 
+    
+    // INIMIGOS
     private BufferedImage[] enemyIdle, mageIdle, skeletonWalk, batFly; 
+    private BufferedImage[] mageDeath; 
+    private BufferedImage[] magmaJump;
+    
+    private BufferedImage[] bossWalk;
     private BufferedImage bossImage; 
-    // CENÁRIOS: 1=Floresta, 2=Castelo, 3=Boss Arena
+    
     private BufferedImage background1, background2, background3, menuImage; 
     public BufferedImage previewChar; 
 
+    // SOM
     public Sound backgroundMusic;
     public Sound attackSound;
 
-    // MENU
+    // ESTADOS
     public String gameState = "MENU"; 
-    public String[] menuOptions = {"JOGAR", "PERSONAGENS", "CRÉDITOS", "SAIR"}; 
+    public String[] menuOptions = {"JOGAR", "COMO JOGAR", "PERSONAGENS", "CRÉDITOS", "SAIR"}; 
+    public String[] gameOverOptions = {"TENTAR NOVAMENTE", "TROCAR HERÓI"};
     public int currentOption = 0;
     public int charSelecionado = 0; 
     public String[] nomesChar = {"ASSASSINO", "CAVALEIRO", "GUERREIRA"};
 
     public ArrayList<Rectangle> plataformas = new ArrayList<>();
+    public ArrayList<Particle> particles = new ArrayList<>();
 
     // JOGADOR
     public int x = 100, y = 500; 
@@ -62,9 +85,9 @@ public class Game extends Canvas implements Runnable, KeyListener {
     public int dir = 1;
     public boolean right, left, jump, attack; 
     public boolean attackPressed = false;
-    
     public boolean isJumpAttacking = false; 
     public boolean isAttacking = false;
+    public int comboCount = 0; 
     public int shockwaveFrames = 0; 
     public Rectangle shockwaveBox = null; 
 
@@ -80,24 +103,22 @@ public class Game extends Canvas implements Runnable, KeyListener {
     public ArrayList<Inimigo> inimigos = new ArrayList<>();
     public ArrayList<Rectangle> fireballs = new ArrayList<Rectangle>();
     public ArrayList<Integer> fireballsDir = new ArrayList<Integer>();
+    public ArrayList<Rectangle> bossShots = new ArrayList<Rectangle>();
+    public ArrayList<Integer> bossShotsDir = new ArrayList<Integer>();
 
     public int frames = 0, index = 0;
     public boolean isMoving = false; 
     public Random rand = new Random(); 
 
-    // --- CONFIGURAÇÃO DE CHÃO ---
-    public final int CHAO_FASE_1 = 680; // Floresta
-    public final int CHAO_FASE_2 = 800; // Castelo
-    public final int CHAO_BOSS = 750;   // Arena Boss (Ajustado)
+    // CHÃO
+    public final int CHAO_FASE_1 = 680; 
+    public final int CHAO_FASE_2 = 790; 
+    public final int CHAO_BOSS = 750;   
 
     public int getAlturaTerreno(int xAtual) {
-        // FASE 4 (BOSS)
         if (nivel == 4) return CHAO_BOSS;
-        
-        // FASES 2 e 3 (CASTELO)
         if (nivel >= 2) return CHAO_FASE_2; 
-
-        // FASE 1 (FLORESTA COM CURVAS)
+        
         int baseHeight = 0;
         if(xAtual < 420) baseHeight = 610; 
         else if(xAtual < 800) baseHeight = 610 - (int)((xAtual - 420) * 0.20); 
@@ -106,28 +127,45 @@ public class Game extends Canvas implements Runnable, KeyListener {
             return (alturaNoMeio - (int)((xAtual - 800) * 0.16)) + 80;
         }
         else baseHeight = 485;
-        
         return baseHeight + 80;
     }
 
-    // --- SOM ---
+    // PARTÍCULAS
+    public class Particle {
+        public double x, y, dx, dy;
+        public int life, maxLife;
+        public Color color;
+        public int size;
+        public Particle(int x, int y, Color c, int life) {
+            this.x = x; this.y = y; this.color = c; this.life = life; this.maxLife = life;
+            this.dx = (rand.nextGaussian() * 0.5);
+            this.dy = (rand.nextGaussian() * 0.5) - 0.5;
+            this.size = rand.nextInt(3) + 2;
+        }
+        public void tick() { x += dx; y += dy; life--; }
+        public void render(Graphics g) {
+            float alpha = (float)life / maxLife;
+            if(alpha < 0) alpha = 0; if(alpha > 1) alpha = 1;
+            g.setColor(new Color(color.getRed(), color.getGreen(), color.getBlue(), (int)(alpha*255)));
+            g.fillRect((int)x, (int)y, size, size);
+        }
+    }
+
+    // SOM
     public class Sound {
         private Clip clip;
         public Sound(String name) {
+            if (name.startsWith("/")) name = name.substring(1);
+            String caminhoArquivo = "assets/" + name;
             try {
-                // Tenta carregar do classpath
-                URL url = getClass().getResource("/assets" + name);
-                
-                // Se falhar, tenta carregar do arquivo direto
-                if (url == null) {
-                    File file = new File("assets" + name);
-                    if (file.exists()) url = file.toURI().toURL();
-                }
-
-                if (url != null) {
-                    AudioInputStream ais = AudioSystem.getAudioInputStream(url);
+                File f = new File(caminhoArquivo);
+                if (f.exists()) {
+                    InputStream is = new BufferedInputStream(new FileInputStream(f));
+                    AudioInputStream ais = AudioSystem.getAudioInputStream(is);
                     clip = AudioSystem.getClip();
                     clip.open(ais);
+                    try { FloatControl gainControl = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN); gainControl.setValue(-10.0f); } catch(Exception e){}
+                    System.out.println("✅ SOM CARREGADO: " + caminhoArquivo);
                 }
             } catch (Exception e) {}
         }
@@ -139,79 +177,66 @@ public class Game extends Canvas implements Runnable, KeyListener {
         public int x, y, startY, tipo, vida, maxVida;
         public int cooldown = 0, frame = 0, index = 0;
         public double vspd = 0, velocidade = 1; 
+        public boolean dead = false;
+        public int deathIndex = 0;
+        public int deathFrames = 0;
+
         public Inimigo(int x, int y, int tipo) {
             this.x = x; this.y = y; this.tipo = tipo;
-            // Balanceamento
-            if(tipo == 1) { this.maxVida = 50; this.velocidade = 1.0 + rand.nextDouble(); } // Orc
-            else if(tipo == 2) { this.maxVida = 30; this.velocidade = 0; } // Mago
-            else if(tipo == 3) { this.maxVida = 70; this.velocidade = 1.5 + rand.nextDouble(); } // Esqueleto
-            else if(tipo == 4) { this.maxVida = 20; this.velocidade = 3.5 + rand.nextDouble(); } // Morcego
-            else if(tipo == 99) { this.maxVida = 1500; this.velocidade = 0.8; } // BOSS
-            
+            // 1=Morte, 2=Mago, 3=Esqueleto, 4=Bat, 5=MAGMA, 99=Boss
+            if(tipo == 1) { this.maxVida = 100; this.velocidade = 1.0; } 
+            else if(tipo == 2) { this.maxVida = 60; this.velocidade = 0; } 
+            else if(tipo == 3) { this.maxVida = 140; this.velocidade = 1.5; } 
+            else if(tipo == 4) { this.maxVida = 40; this.velocidade = 3.5; } 
+            else if(tipo == 5) { this.maxVida = 150; this.velocidade = 0; } 
+            else if(tipo == 99) { this.maxVida = 3000; this.velocidade = 2.0; } 
             this.vida = this.maxVida;
-            if(tipo != 99) this.velocidade += rand.nextDouble(); 
+            if(tipo != 99 && tipo != 2 && tipo != 5) this.velocidade += rand.nextDouble(); 
         }
     }
 
     public Game() {
-        System.out.println("--- NIGHTBORNE FINAL ---");
+        System.out.println("--- NIGHTBORNE: FINAL GROUND FIX ---");
         this.addKeyListener(this);
         this.setPreferredSize(new Dimension(WIDTH * SCALE, HEIGHT * SCALE));
         initFrame();
         
         try {
-            try { Spritesheet enemySheet = new Spritesheet("/assets/inimigo.png"); enemyIdle = new BufferedImage[4]; for(int i=0; i<4; i++) enemyIdle[i] = safeSprite(enemySheet, i*100, 0, 100, 100); } catch (Exception e) {}
-            try { Spritesheet mageSheet = new Spritesheet("/assets/mago.png"); mageIdle = new BufferedImage[8]; for(int i=0; i<8; i++) mageIdle[i] = safeSprite(mageSheet, i*150, 0, 150, 150); } catch (Exception e) {}
-            try { Spritesheet skelSheet = new Spritesheet("/assets/esqueleto.png"); skeletonWalk = new BufferedImage[4]; int wSkel = (skelSheet.getHeight() < 100) ? 64 : 150; for(int i=0; i<4; i++) skeletonWalk[i] = safeSprite(skelSheet, i*wSkel, 0, wSkel, skelSheet.getHeight()); } catch (Exception e) {}
-            try { Spritesheet batSheet = new Spritesheet("/assets/bat.png"); batFly = new BufferedImage[4]; int wBat = (batSheet.getHeight() > 40) ? 64 : 32; for(int i=0; i<4; i++) batFly[i] = safeSprite(batSheet, i*wBat, 0, wBat, batSheet.getHeight()); } catch (Exception e) {}
-            
-            // BOSS
-            try { 
-                URL bossUrl = getClass().getResource("/assets/boss.png"); 
-                if(bossUrl == null) bossUrl = new File("assets/boss.png").toURI().toURL(); 
-                bossImage = ImageIO.read(bossUrl); 
-            } catch (Exception e) {}
+            enemyIdle = carregarPastaInteira("morte", 4);
+            if(enemyIdle == null) enemyIdle = carregarPastaInteira("inimigo", 4);
+            mageIdle = carregarPastaInteira("mago", 8);
+            mageDeath = carregarImagensDireto("assets/death/death_mago"); 
+            skeletonWalk = carregarPastaInteira("esqueleto", 4);
+            batFly = carregarPastaInteira("bat", 4);
+            magmaJump = carregarPastaInteira("magma", 4);
+            if(magmaJump == null) magmaJump = enemyIdle; 
 
-            // BACKGROUNDS
+            bossWalk = carregarImagensDireto("assets/boss/boss_andando");
+            if(bossWalk == null) bossWalk = carregarImagensDireto("assets/boss");
+            if(bossWalk == null) bossWalk = enemyIdle; 
+
             try { background1 = ImageIO.read(getClass().getResource("/assets/Background1.png")); } catch (Exception e) {} 
             if(background1 == null) try { background1 = ImageIO.read(getClass().getResource("/assets/Background.png")); } catch (Exception e) {}
-            
             try { background2 = ImageIO.read(getClass().getResource("/assets/Background2.png")); } catch (Exception e) {}
             
-            // --- CARREGA BACKGROUND DO BOSS COM SEGURANÇA ---
-            try {
-                // Tenta nome exato
-                background3 = ImageIO.read(getClass().getResource("/assets/Background3.png"));
-            } catch(Exception e) {}
-
-            if(background3 == null) {
+            String[] nomes = { "/assets/Background3.png", "/assets/Backgound 3.png", "/assets/Backgound 3.jpeg", "/assets/background3.png" };
+            for(String nome : nomes) {
+                if(background3 != null) break;
                 try {
-                    // Tenta minúsculo
-                    background3 = ImageIO.read(getClass().getResource("/assets/background3.png"));
-                } catch(Exception e) {}
+                    URL u = getClass().getResource(nome);
+                    if(u == null) { File f = new File("."+nome); if(f.exists()) u = f.toURI().toURL(); }
+                    if(u != null) background3 = ImageIO.read(u);
+                } catch(Exception e){}
             }
-
-            if(background3 == null) {
-                try {
-                    // Tenta direto no arquivo
-                    background3 = ImageIO.read(new File("assets/Background3.png"));
-                } catch(Exception e) {}
-            }
-
-            if(background3 == null) {
-                System.out.println("⚠️ AVISO: Background3.png não encontrado. Usando Background2.");
-                background3 = background2; 
-            } else {
-                System.out.println("✅ Background3 Carregado!");
-            }
+            if(background3 == null) background3 = background2; 
 
             try { menuImage = ImageIO.read(getClass().getResource("/assets/Menu.png")); } catch (Exception e) {}
 
-            backgroundMusic = new Sound("/music.wav"); 
-            attackSound = new Sound("/attack.wav");
+            backgroundMusic = new Sound("music.wav"); 
+            attackSound = new Sound("attack.wav"); 
             if(backgroundMusic != null) backgroundMusic.loop();
 
-        } catch (Exception e) { System.out.println("Erro: " + e); }
+        } catch (Exception e) { System.out.println("Erro Geral: " + e); }
 
         plataformas.add(new Rectangle(220, 460 + 80, 200, 20)); 
         plataformas.add(new Rectangle(850, 340 + 80, 300, 20)); 
@@ -219,6 +244,25 @@ public class Game extends Canvas implements Runnable, KeyListener {
         
         carregarPersonagem(); 
         iniciarNivel(1);
+    }
+
+    public BufferedImage[] carregarImagensDireto(String path) {
+        File folder = new File(path);
+        if(!folder.exists() || !folder.isDirectory()) return null;
+        File[] files = folder.listFiles((dir, name) -> name.toLowerCase().endsWith(".png"));
+        if(files == null || files.length == 0) return null;
+        Arrays.sort(files);
+        ArrayList<BufferedImage> lista = new ArrayList<>();
+        for(File f : files) { try { lista.add(ImageIO.read(f)); } catch(Exception e){} }
+        return lista.toArray(new BufferedImage[0]);
+    }
+
+    public BufferedImage[] carregarPastaInteira(String nomePasta, int framesDesejados) {
+        return carregarImagensDireto("assets/inimigos/" + nomePasta);
+    }
+
+    public BufferedImage[] carregarQualquerPNG(String pathPasta) {
+        return carregarImagensDireto(pathPasta);
     }
 
     public void carregarPersonagem() {
@@ -229,53 +273,68 @@ public class Game extends Canvas implements Runnable, KeyListener {
         else if (charSelecionado == 1) { charBase = "hero2"; fIdle=4; fRun=6; fAttack=4; fDeath=6; } 
         else if (charSelecionado == 2) { charBase = "hero3"; }
 
-        heroIdle = carregarAnimacaoHibrido(charBase, "idle", fIdle);
-        heroRun = carregarAnimacaoHibrido(charBase, "run", fRun);
+        if(charSelecionado == 0) {
+            heroAttack1 = carregarImagensDireto("assets/attacks/hero_attack");
+            heroAttack2 = carregarImagensDireto("assets/attacks/hero_attack2");
+            heroAttack3 = carregarImagensDireto("assets/attacks/hero_attack3");
+            if(heroAttack2 == null) heroAttack2 = heroAttack1;
+            if(heroAttack3 == null) heroAttack3 = heroAttack1;
+        } 
+        else if(charSelecionado == 2) {
+             heroAttack1 = carregarImagensDireto("assets/attacks/hero3_attack"); 
+        } else {
+             heroAttack1 = carregarImagensDireto("assets/attacks/" + charBase + "_attack"); 
+        }
         
-        heroAttack = carregarAnimacaoHibrido(charBase, "attack", fAttack); 
-        if(heroAttack == null) heroAttack = carregarAnimacaoHibrido(charBase, "atta", fAttack);
+        if(heroAttack1 == null) heroAttack1 = carregarSequencia("attacks/" + charBase + "_attack", charBase + "_attack", fAttack);
 
-        heroJump = carregarAnimacaoHibrido(charBase, "jump", fJump);
-        heroFall = carregarAnimacaoHibrido(charBase, "fall", fFall);
-        heroHit = carregarAnimacaoHibrido(charBase, "hit", fHit);
-        heroDeath = carregarAnimacaoHibrido(charBase, "death", fDeath);
+        heroIdle = carregarSequencia("idle", charBase + "_idle", fIdle);
+        heroRun = carregarSequencia("run", charBase + "_run", fRun);
+        heroJump = carregarSequencia("jump", charBase + "_jump", fJump);
+        heroFall = carregarSequencia("jump", charBase + "_fall", fFall); 
+        heroHit = carregarSequencia("idle", charBase + "_hit", fHit);
+        
+        heroDeath = carregarImagensDireto("assets/death/death_" + charBase);
+        if(heroDeath == null) heroDeath = heroIdle; 
+
+        if (heroIdle == null && charSelecionado == 2) {
+             heroIdle = carregarSequencia("idle/hero3_idle", "hero3_idle", fIdle);
+        }
 
         currentAnim = heroIdle;
         if(heroIdle != null && heroIdle.length > 0) previewChar = heroIdle[0];
         else {
-             previewChar = new BufferedImage(100,100,BufferedImage.TYPE_INT_RGB);
-             Graphics g = previewChar.getGraphics(); g.setColor(Color.MAGENTA); g.fillRect(0,0,100,100); g.dispose();
-             heroIdle = new BufferedImage[]{previewChar}; heroRun = heroIdle; heroAttack = heroIdle;
+             previewChar = new BufferedImage(SPRITE_WIDTH, SPRITE_HEIGHT, BufferedImage.TYPE_INT_RGB);
+             Graphics g = previewChar.getGraphics(); g.setColor(Color.MAGENTA); g.fillRect(0,0,SPRITE_WIDTH, SPRITE_HEIGHT); g.dispose();
+             heroIdle = new BufferedImage[]{previewChar}; heroRun = heroIdle; heroAttack1 = heroIdle;
         }
     }
 
-    public BufferedImage[] carregarAnimacaoHibrido(String nomeBase, String tipo, int frames) {
-        String pathPasta = "/assets/" + tipo + "/" + nomeBase + "_" + tipo + ".png";
-        BufferedImage[] anim = carregarAnimacaoManual(pathPasta, frames);
-        if(anim != null) return anim;
-        String pathRaiz = "/assets/" + nomeBase + "_" + tipo + ".png";
-        return carregarAnimacaoManual(pathRaiz, frames);
+    public BufferedImage[] carregarSequencia(String pastaCategoria, String nomeBase, int qtdFrames) {
+        ArrayList<BufferedImage> lista = new ArrayList<>();
+        String[] prefixos = { "assets/" + pastaCategoria + "/", "assets/" + pastaCategoria + "/" + nomeBase + "/" };
+        for (String prefixo : prefixos) {
+            lista.clear();
+            boolean achou = false;
+            for (int i = 1; i <= qtdFrames; i++) {
+                String[] formatos = { prefixo + nomeBase + i + ".png", prefixo + nomeBase + "_" + i + ".png", prefixo + nomeBase + "k" + i + ".png" };
+                for(String f : formatos) {
+                    BufferedImage img = carregarImagemUnica(f);
+                    if(img != null) { lista.add(img); achou = true; break; }
+                }
+            }
+            if (achou && lista.size() > 0) return lista.toArray(new BufferedImage[0]);
+        }
+        return null;
     }
 
-    public BufferedImage[] carregarAnimacaoManual(String path, int frames) {
+    public BufferedImage carregarImagemUnica(String path) {
         try {
-            URL url = getClass().getResource(path);
-            if(url == null) { File f = new File("." + path); if(f.exists()) url = f.toURI().toURL(); else return null; } 
-            
-            BufferedImage img = ImageIO.read(url);
-            int h = img.getHeight(); 
-            int w = img.getWidth();
-            int frameWidth = w / frames;
-            
-            BufferedImage[] anim = new BufferedImage[frames];
-            for(int i=0; i<frames; i++) {
-                BufferedImage cleanFrame = new BufferedImage(frameWidth, h, BufferedImage.TYPE_INT_ARGB);
-                Graphics g = cleanFrame.getGraphics();
-                g.drawImage(img.getSubimage(i*frameWidth, 0, frameWidth, h), 0, 0, null);
-                g.dispose();
-                anim[i] = cleanFrame;
-            }
-            return anim;
+            File f = new File(path);
+            if(f.exists()) return ImageIO.read(f);
+            URL url = getClass().getResource("/" + path);
+            if(url != null) return ImageIO.read(url);
+            return null;
         } catch (Exception e) { return null; }
     }
 
@@ -318,52 +377,70 @@ public class Game extends Canvas implements Runnable, KeyListener {
 
     public void iniciarNivel(int n) {
         nivel = n;
-        inimigos.clear(); fireballs.clear(); fireballsDir.clear();
+        inimigos.clear(); fireballs.clear(); fireballsDir.clear(); 
+        bossShots.clear(); bossShotsDir.clear();
         x = 100; vspd = 0; isDead = false;
-        
         y = getAlturaTerreno(x) - 100; 
-        
         isJumpAttacking = false; isAttacking = false;
         currentAnim = heroIdle; 
-        
-        // RECUPERA VIDA NA TROCA DE FASE
         life = 100;
+        comboCount = 0;
 
-        if(n == 1) { // Fase 1
+        if(n == 1) { 
             inimigos.add(new Inimigo(800, 600 + 80, 3)); 
             inimigos.add(new Inimigo(1300, 500 + 80, 3)); 
         }
-        else if(n == 2) { // Fase 2
+        else if(n == 2) { 
             int chao = CHAO_FASE_2; 
             inimigos.add(new Inimigo(600, chao, 4)); 
             inimigos.add(new Inimigo(1000, chao, 1)); 
+            inimigos.add(new Inimigo(1200, chao, 5)); 
         }
-        else if(n == 3) { // Fase 3
+        else if(n == 3) { 
             int chao = CHAO_FASE_2;
             inimigos.add(new Inimigo(500, chao, 2)); 
             inimigos.add(new Inimigo(900, chao, 3)); 
-            inimigos.add(new Inimigo(1400, chao, 3));
+            inimigos.add(new Inimigo(1400, chao, 5)); 
         }
-        else if(n == 4) { // Fase 4: O BOSS
+        else if(n == 4) { 
              int chaoBoss = CHAO_BOSS;
              inimigos.add(new Inimigo(1100, chaoBoss, 99)); 
+             inimigos.add(new Inimigo(500, chaoBoss, 3)); 
+             inimigos.add(new Inimigo(1400, chaoBoss, 3)); 
+             inimigos.add(new Inimigo(900, chaoBoss, 2)); 
+             inimigos.add(new Inimigo(700, chaoBoss, 5)); 
         }
     }
 
     public void tick() {
-        if(gameState.equals("MENU") || gameState.equals("CREDITS") || gameState.equals("CHAR_SELECT")) return;
+        if(rand.nextInt(100) < 10) {
+            int px = rand.nextInt(WIDTH * SCALE);
+            int py = rand.nextInt(HEIGHT * SCALE);
+            Color c = new Color(200, 200, 255);
+            if(gameState.equals("GAME") && nivel == 4) c = new Color(255, 100, 100);
+            particles.add(new Particle(px, py, c, 100 + rand.nextInt(100)));
+        }
+        for(int i = 0; i < particles.size(); i++) {
+            particles.get(i).tick();
+            if(particles.get(i).life <= 0) { particles.remove(i); i--; }
+        }
+
+        if(gameState.equals("MENU") || gameState.equals("CREDITS") || gameState.equals("INSTRUCTIONS") || gameState.equals("CHAR_SELECT") || gameState.equals("GAME_OVER")) return;
         if(isPaused) return;
 
         if(life <= 0) {
             if(!isDead) { isDead = true; index = 0; frames = 0; currentAnim = heroDeath; }
             if(currentAnim != null) {
                 frames++;
-                if(frames > 10) { frames = 0; if(index < currentAnim.length - 1) index++; }
-            }
+                if(frames > 10) { 
+                    frames = 0; 
+                    if(index < currentAnim.length - 1) index++;
+                    else gameState = "GAME_OVER";
+                }
+            } else { gameState = "GAME_OVER"; }
             return;
         }
 
-        // INVENCIBILIDADE (1 SEGUNDO)
         if(isDamaged) { 
             damageFrames++; 
             if(damageFrames == 60) { isDamaged = false; damageFrames = 0; } 
@@ -373,7 +450,15 @@ public class Game extends Canvas implements Runnable, KeyListener {
             attackPressed = true; 
             if(!isAttacking) {
                 isAttacking = true;
-                currentAnim = heroAttack;
+                if(charSelecionado == 0) {
+                    comboCount++;
+                    if(comboCount > 3) comboCount = 1;
+                    if(comboCount == 1) currentAnim = heroAttack1;
+                    else if(comboCount == 2) currentAnim = heroAttack2;
+                    else if(comboCount == 3) currentAnim = heroAttack3;
+                } else {
+                    currentAnim = heroAttack1; 
+                }
                 index = 0; frames = 0;
                 if(attackSound != null) attackSound.play();
             }
@@ -406,66 +491,115 @@ public class Game extends Canvas implements Runnable, KeyListener {
         }
 
         frames++; 
-        int maxFramesAnim = 1;
         
         if(isAttacking) {
-            currentAnim = heroAttack;
-            maxFramesAnim = (currentAnim != null) ? currentAnim.length : 1;
+            int maxFrames = (currentAnim != null) ? currentAnim.length : 1;
             if(frames > 5) { 
-                frames = 0; index++;
-                if(index >= maxFramesAnim) { index = 0; isAttacking = false; }
+                frames = 0; index++; 
+                if(index >= maxFrames) { 
+                    index = 0; isAttacking = false; 
+                    if(charSelecionado != 0) comboCount = 0; 
+                } 
             }
         } 
         else if(isJumping) {
+            comboCount = 0; 
             if(vspd < 0 && heroJump != null) currentAnim = heroJump;
             else if(vspd > 0 && heroFall != null) currentAnim = heroFall;
             else if(heroIdle != null) currentAnim = heroIdle;
-            maxFramesAnim = (currentAnim != null) ? currentAnim.length : 1;
-            if(frames > 10) { frames = 0; index++; if(index >= maxFramesAnim) index=0; }
+            int maxFrames = (currentAnim != null) ? currentAnim.length : 1;
+            if(frames > 10) { frames = 0; index++; if(index >= maxFrames) index=0; }
         } 
         else if(isMoving) {
+            comboCount = 0; 
             currentAnim = heroRun; 
-            maxFramesAnim = (currentAnim != null) ? currentAnim.length : 1;
-            if(frames > 5) { 
-                frames = 0; index++; 
-                if(index >= maxFramesAnim) index = 0; 
-            }
+            int maxFrames = (currentAnim != null) ? currentAnim.length : 1;
+            if(frames > 5) { frames = 0; index++; if(index >= maxFrames) index = 0; }
         } 
         else {
             currentAnim = heroIdle;
-            maxFramesAnim = (currentAnim != null) ? currentAnim.length : 1;
-            if(frames > 10) { frames = 0; index++; if(index >= maxFramesAnim) index = 0; }
+            int maxFrames = (currentAnim != null) ? currentAnim.length : 1;
+            if(frames > 10) { frames = 0; index++; if(index >= maxFrames) index = 0; }
         }
         
         if(currentAnim == null) currentAnim = heroIdle; 
+        if(currentAnim != null && index >= currentAnim.length) index = 0;
 
         for(int i = 0; i < inimigos.size(); i++) {
             Inimigo en = inimigos.get(i); 
             
-            if(en.tipo == 1 || en.tipo == 3 || en.tipo == 99) { 
+            if(en.dead) {
+                en.deathFrames++;
+                if(en.deathFrames > 5) {
+                    en.deathFrames = 0;
+                    en.deathIndex++;
+                    int maxDeathFrames = 0;
+                    if(en.tipo == 2 && mageDeath != null) maxDeathFrames = mageDeath.length;
+                    if(en.deathIndex >= maxDeathFrames) {
+                        inimigos.remove(i);
+                        i--;
+                    }
+                }
+                continue; 
+            }
+
+            if(en.tipo == 5) {
+                if(en.y >= getAlturaTerreno(en.x)) {
+                    en.cooldown++;
+                    if(en.cooldown > 60) {
+                        en.cooldown = 0;
+                        en.vspd = -12; 
+                    }
+                } else {
+                    if(x < en.x) en.x -= 3; else en.x += 3;
+                }
+                en.y += en.vspd; en.vspd += gravity;
+                int chaoInimigo = getAlturaTerreno(en.x);
+                if(en.y >= chaoInimigo) { en.y = chaoInimigo; en.vspd = 0; }
+                checarDanoNoPlayer(new Rectangle(en.x, en.y-60, 80, 80), 15);
+            }
+
+            else if(en.tipo == 99) {
+                en.cooldown++;
+                if(en.cooldown > 80) {
+                    en.cooldown = 0;
+                    bossShots.add(new Rectangle(en.x, en.y - 100, 80, 30)); 
+                    if(x < en.x) bossShotsDir.add(-1); else bossShotsDir.add(1);
+                }
+                en.frame++;
+                if(en.frame > 10) { en.frame = 0; en.index++; if(bossWalk != null && en.index >= bossWalk.length) en.index = 0; }
+            }
+
+            if(en.tipo != 5 && (en.tipo == 1 || en.tipo == 3 || en.tipo == 99)) { 
                 if(x < en.x) en.x -= en.velocidade; else if(x > en.x) en.x += en.velocidade;
                 en.y += en.vspd; en.vspd += gravity;
                 int chaoInimigo = getAlturaTerreno(en.x);
                 if(en.y >= chaoInimigo) { en.y = chaoInimigo; en.vspd = 0; }
-                
                 int damage = (en.tipo == 99) ? 25 : 10;
-                int hitboxW = (en.tipo == 99) ? 200 : 60;
-                checarDanoNoPlayer(new Rectangle(en.x+40, en.y-60, hitboxW, 80), damage); 
+                int hitboxW = (en.tipo == 99) ? 250 : 90; 
+                checarDanoNoPlayer(new Rectangle(en.x+40, en.y-90, hitboxW, 110), damage); 
             }
             else if(en.tipo == 2) { 
                 en.y = getAlturaTerreno(en.x); en.cooldown++;
-                if(en.cooldown > 150) { en.cooldown = 0; fireballs.add(new Rectangle(en.x + 20, en.y - 50, 30, 30)); fireballsDir.add(x < en.x ? -1 : 1); }
-                checarDanoNoPlayer(new Rectangle(en.x+50, en.y-60, 60, 80), 10);
+                if(en.cooldown > 150) { en.cooldown = 0; fireballs.add(new Rectangle(en.x + 20, en.y - 70, 40, 40)); fireballsDir.add(x < en.x ? -1 : 1); }
+                checarDanoNoPlayer(new Rectangle(en.x+50, en.y-90, 90, 110), 10);
             }
             else if(en.tipo == 4) { 
                 if(x < en.x) en.x -= en.velocidade; else if(x > en.x) en.x += en.velocidade;
-                if((y - 80) < en.y) en.y -= 2; else if((y - 80) > en.y) en.y += 2; 
-                checarDanoNoPlayer(new Rectangle(en.x, en.y, 60, 60), 5);
+                if((y - 120) < en.y) en.y -= 2; else if((y - 120) > en.y) en.y += 2; 
+                checarDanoNoPlayer(new Rectangle(en.x, en.y, 80, 80), 5);
             }
-
-            if(en.tipo != 99) {
+            
+            if(en.tipo != 99 && en.tipo != 5) {
                 en.frame++; 
-                if(en.frame > 10) { en.frame = 0; en.index++; if(en.index >= 3) en.index = 0; }
+                if(en.frame > 10) { en.frame = 0; en.index++; 
+                    int maxFrame = 1;
+                    if(en.tipo == 1 && enemyIdle != null) maxFrame = enemyIdle.length;
+                    if(en.tipo == 2 && mageIdle != null) maxFrame = mageIdle.length;
+                    if(en.tipo == 3 && skeletonWalk != null) maxFrame = skeletonWalk.length;
+                    if(en.tipo == 4 && batFly != null) maxFrame = batFly.length;
+                    if(en.index >= maxFrame) en.index=0;
+                }
             }
         }
 
@@ -474,7 +608,7 @@ public class Game extends Canvas implements Runnable, KeyListener {
             if(showMessageTime > 100) { 
                 showMessageTime = 0; 
                 if(nivel < 4) iniciarNivel(nivel + 1); 
-                else if(nivel == 4) { life = 100; nivel = 5; } // Vitória
+                else if(nivel == 4) { life = 100; nivel = 5; } 
             } 
         }
 
@@ -482,11 +616,18 @@ public class Game extends Canvas implements Runnable, KeyListener {
             Rectangle tiro = fireballs.get(i); tiro.x += (7 * fireballsDir.get(i));
             if(tiro.x < -100 || tiro.x > 1500) { fireballs.remove(i); fireballsDir.remove(i); i--; } else { checarDanoNoPlayer(tiro, 15); }
         }
+
+        for(int i = 0; i < bossShots.size(); i++) {
+            Rectangle tiro = bossShots.get(i); 
+            tiro.x += (12 * bossShotsDir.get(i)); 
+            if(tiro.x < -100 || tiro.x > 1500) { bossShots.remove(i); bossShotsDir.remove(i); i--; } 
+            else { checarDanoNoPlayer(tiro, 30); }
+        }
     }
 
     public void checarDanoNoPlayer(Rectangle hitboxInimigo, int dano) {
         if(isDamaged || life <= 0) return; 
-        Rectangle playerBox = new Rectangle(x + 100, y - 60, 60, 80); 
+        Rectangle playerBox = new Rectangle(x + 130, y - 120, 110, 150); 
         if(playerBox.intersects(hitboxInimigo)) { 
             life -= dano; 
             isDamaged = true; 
@@ -495,8 +636,8 @@ public class Game extends Canvas implements Runnable, KeyListener {
     }
 
     public void checarAtaqueNormalEmTodos() {
-        int range = 200;
-        Rectangle ataqueBox = new Rectangle(x + (dir == 1 ? 50 : -170), y - 100, range, 150); 
+        int range = 250; 
+        Rectangle ataqueBox = new Rectangle(x + (dir == 1 ? 70 : -180), y - 110, range, 150); 
         if(debugMode) { shockwaveBox = ataqueBox; shockwaveFrames = 5; }
         aplicarDano(ataqueBox, 25); 
     }
@@ -504,16 +645,26 @@ public class Game extends Canvas implements Runnable, KeyListener {
     public void aplicarDano(Rectangle areaDeDano, int dano) {
         for(int i = 0; i < inimigos.size(); i++) {
             Inimigo en = inimigos.get(i); 
+            if(en.dead) continue;
+
             Rectangle inimigoBox;
-            if(en.tipo == 99) inimigoBox = new Rectangle(en.x + 100, en.y - 400, 400, 400); 
-            else inimigoBox = new Rectangle(en.x + 40, en.y - 60, 80, 100); 
+            if(en.tipo == 99) inimigoBox = new Rectangle(en.x + 80, en.y - 180, 220, 280); 
+            else inimigoBox = new Rectangle(en.x + 50, en.y - 90, 110, 140); 
 
             if(areaDeDano.intersects(inimigoBox)) { 
                 en.vida -= dano; 
                 if(en.tipo != 99) { if(x < en.x) en.x += 30; else en.x -= 30; }
-                else { if(x < en.x) en.x += 5; else en.x -= 5; }
-
-                if(en.vida <= 0) { inimigos.remove(i); i--; } 
+                
+                if(en.vida <= 0) { 
+                    if(en.tipo == 2 && mageDeath != null) {
+                        en.dead = true; 
+                        en.deathIndex = 0;
+                        en.deathFrames = 0;
+                    } else {
+                        inimigos.remove(i); 
+                        i--; 
+                    }
+                } 
             }
         }
     }
@@ -527,16 +678,47 @@ public class Game extends Canvas implements Runnable, KeyListener {
         if(gameState.equals("MENU")) {
             if(menuImage != null) g.drawImage(menuImage, 0, 0, WIDTH * SCALE, HEIGHT * SCALE, null);
             else { g.setColor(new Color(50, 20, 20)); g.fillRect(0, 0, WIDTH*SCALE, HEIGHT*SCALE); }
+            
+            for(Particle p : particles) p.render(g);
+            
             g.setFont(new Font("Arial", Font.BOLD, 30));
-            int[] yPos = {330, 390, 450, 510}; 
+            int[] yPos = {330, 390, 450, 510, 570}; 
             for(int i = 0; i < menuOptions.length; i++) {
-                if(i == currentOption) {
-                    g.setColor(Color.YELLOW);
-                    String texto = menuOptions[i];
-                    if(i == 0) texto = "> " + texto + " <"; else texto = "> " + texto;
-                    drawCenteredString(g, texto, WIDTH * SCALE, yPos[i]);
-                }
+                String texto = menuOptions[i];
+                Color corTexto = Color.WHITE; 
+                if(i == currentOption) { corTexto = new Color(255, 255, 0); texto = "> " + texto + " <"; }
+                g.setColor(Color.BLACK); drawCenteredString(g, texto, WIDTH * SCALE + 2, yPos[i] + 2);
+                g.setColor(corTexto); drawCenteredString(g, texto, WIDTH * SCALE, yPos[i]);
             }
+        }
+        else if(gameState.equals("GAME_OVER")) {
+            g.setColor(Color.BLACK); g.fillRect(0, 0, WIDTH*SCALE, HEIGHT*SCALE);
+            g.setFont(new Font("Arial", Font.BOLD, 50)); g.setColor(Color.RED);
+            drawCenteredString(g, "VOCÊ MORREU", WIDTH*SCALE, 200);
+            
+            for(Particle p : particles) p.render(g);
+
+            g.setFont(new Font("Arial", Font.BOLD, 30));
+            int[] yPos = {400, 460};
+            for(int i = 0; i < gameOverOptions.length; i++) {
+                String texto = gameOverOptions[i];
+                Color corTexto = Color.WHITE;
+                if(i == currentOption) { corTexto = Color.YELLOW; texto = "> " + texto + " <"; }
+                g.setColor(corTexto);
+                drawCenteredString(g, texto, WIDTH * SCALE, yPos[i]);
+            }
+        }
+        else if(gameState.equals("INSTRUCTIONS")) {
+            g.setColor(new Color(0, 0, 0, 220)); g.fillRect(0, 0, WIDTH*SCALE, HEIGHT*SCALE);
+            g.setColor(Color.YELLOW); g.setFont(new Font("Arial", Font.BOLD, 40));
+            drawCenteredString(g, "COMO JOGAR", WIDTH*SCALE, 100);
+            g.setColor(Color.WHITE); g.setFont(new Font("Arial", Font.BOLD, 25));
+            drawCenteredString(g, "W / CIMA    :  PULAR", WIDTH*SCALE, 250);
+            drawCenteredString(g, "A / D       :  ANDAR", WIDTH*SCALE, 300);
+            drawCenteredString(g, "Q / E       :  ATACAR (Combo com Hero)", WIDTH*SCALE, 350);
+            drawCenteredString(g, "ESPAÇO      :  PAUSAR", WIDTH*SCALE, 400);
+            g.setColor(Color.CYAN); g.setFont(new Font("Arial", Font.PLAIN, 20));
+            drawCenteredString(g, "Pressione ENTER para voltar", WIDTH*SCALE, 500);
         }
         else if(gameState.equals("CREDITS")) {
             g.setColor(Color.BLACK); g.fillRect(0,0,WIDTH*SCALE, HEIGHT*SCALE);
@@ -549,7 +731,7 @@ public class Game extends Canvas implements Runnable, KeyListener {
             g.setColor(Color.BLACK); g.fillRect(0,0,WIDTH*SCALE, HEIGHT*SCALE);
             g.setColor(Color.WHITE); g.setFont(new Font("Arial", Font.BOLD, 30)); 
             drawCenteredString(g, "ESCOLHA SEU HERÓI", WIDTH * SCALE, 100);
-            if(previewChar != null) g.drawImage(previewChar, WIDTH*SCALE/2 - 150, 120, 300, 300, null);
+            if(previewChar != null) g.drawImage(previewChar, WIDTH*SCALE/2 - 130, 120, 260, 150, null);
             else { g.setColor(Color.RED); g.drawRect(WIDTH*SCALE/2 - 50, 250, 100, 100); }
             g.setFont(new Font("Arial", Font.BOLD, 40)); g.setColor(Color.YELLOW);
             drawCenteredString(g, "< " + nomesChar[charSelecionado] + " >", WIDTH*SCALE, 480);
@@ -557,15 +739,10 @@ public class Game extends Canvas implements Runnable, KeyListener {
             drawCenteredString(g, "Pressione ENTER para confirmar", WIDTH*SCALE, 530);
         }
         else if(gameState.equals("GAME")) {
-            // LÓGICA DE CENÁRIOS
-            if(nivel == 1) {
-                if(background1 != null) g.drawImage(background1, 0, 0, WIDTH * SCALE, HEIGHT * SCALE, null);
-            } else if(nivel == 2 || nivel == 3) {
-                if(background2 != null) g.drawImage(background2, 0, 0, WIDTH * SCALE, HEIGHT * SCALE, null);
-            } else if(nivel == 4) { // BOSS
-                if(background3 != null) g.drawImage(background3, 0, 0, WIDTH * SCALE, HEIGHT * SCALE, null);
-                else if(background2 != null) g.drawImage(background2, 0, 0, WIDTH * SCALE, HEIGHT * SCALE, null);
-            } else { // VITÓRIA
+            if(nivel == 1) { if(background1 != null) g.drawImage(background1, 0, 0, WIDTH * SCALE, HEIGHT * SCALE, null); } 
+            else if(nivel == 2 || nivel == 3) { if(background2 != null) g.drawImage(background2, 0, 0, WIDTH * SCALE, HEIGHT * SCALE, null); } 
+            else if(nivel == 4) { if(background3 != null) g.drawImage(background3, 0, 0, WIDTH * SCALE, HEIGHT * SCALE, null); } 
+            else {
                 g.setColor(Color.BLACK); g.fillRect(0,0,WIDTH*SCALE, HEIGHT*SCALE);
                 g.setColor(Color.YELLOW); g.setFont(new Font("Arial", Font.BOLD, 50)); 
                 drawCenteredString(g, "VITÓRIA LENDÁRIA!", WIDTH*SCALE, HEIGHT*SCALE/2);
@@ -573,37 +750,65 @@ public class Game extends Canvas implements Runnable, KeyListener {
                 drawCenteredString(g, "Pressione Enter para reiniciar", WIDTH*SCALE, HEIGHT*SCALE/2 + 60);
             }
 
+            for(Particle p : particles) p.render(g);
+
             if(nivel <= 4) {
                 Inimigo bossAtual = null;
                 for(Inimigo en : inimigos) {
                     BufferedImage sprite = null; int drawX = en.x, drawY = en.y; 
-                    int width = 300, height = 300; 
-                    int offY = 220; 
+                    
+                    int wDraw = (int)(SPRITE_WIDTH * CHAR_SCALE); 
+                    int hDraw = (int)(SPRITE_HEIGHT * CHAR_SCALE); 
+                    
+                    // --- AJUSTE VISUAL DO BOSS (FÍSICA SEPARADA) ---
+                    int offY = AJUSTE_VISUAL_HERO; 
+                    if(en.tipo == 99) offY = AJUSTE_VISUAL_BOSS; // Boss usa 10 em vez de 75
 
-                    if(en.tipo == 1) { if(enemyIdle != null) sprite = enemyIdle[en.index]; drawY -= offY; } 
-                    else if(en.tipo == 2) { if(mageIdle != null) sprite = mageIdle[en.index]; drawY -= 240; } 
-                    else if(en.tipo == 3) { if(skeletonWalk != null) sprite = skeletonWalk[en.index]; drawY -= 200; } 
-                    else if(en.tipo == 4) { if(batFly != null) sprite = batFly[en.index]; drawY -= 150; width=250; height=250; } 
-                    else if(en.tipo == 99) { 
-                        bossAtual = en;
-                        if(bossImage != null) sprite = bossImage; 
-                        width = 600; height = 600; drawY -= 480; 
+                    if(en.dead) { 
+                        if(en.tipo == 2 && mageDeath != null && en.deathIndex < mageDeath.length) {
+                            sprite = mageDeath[en.deathIndex];
+                        }
+                    } else {
+                        if(en.tipo == 1) { if(enemyIdle != null && en.index < enemyIdle.length) sprite = enemyIdle[en.index]; } 
+                        else if(en.tipo == 2) { if(mageIdle != null && en.index < mageIdle.length) sprite = mageIdle[en.index]; } 
+                        else if(en.tipo == 3) { if(skeletonWalk != null && en.index < skeletonWalk.length) sprite = skeletonWalk[en.index]; } 
+                        else if(en.tipo == 4) { if(batFly != null && en.index < batFly.length) sprite = batFly[en.index]; offY = 120; } 
+                        else if(en.tipo == 5) { 
+                            if(magmaJump != null) sprite = magmaJump[0]; 
+                        }
+                        else if(en.tipo == 99) { 
+                            bossAtual = en;
+                            if(bossWalk != null && en.index < bossWalk.length) sprite = bossWalk[en.index];
+                            else if(bossImage != null) sprite = bossImage; 
+                            wDraw = (int)(SPRITE_WIDTH * 2.2); hDraw = (int)(SPRITE_HEIGHT * 2.2); 
+                        }
                     }
 
                     if(sprite != null) { 
-                        if(x < en.x) g.drawImage(sprite, drawX, drawY, width, height, null); 
-                        else g.drawImage(sprite, drawX + width, drawY, -width, height, null); 
+                        if(x < en.x) g.drawImage(sprite, drawX, drawY - offY, wDraw, hDraw, null); 
+                        else g.drawImage(sprite, drawX + wDraw, drawY - offY, -wDraw, hDraw, null); 
                     } 
+                    
+                    if(en.tipo == 5) {
+                        g.setColor(Color.BLACK); g.fillRect(en.x + 20, en.y - 120, 50, 5);
+                        g.setColor(Color.ORANGE); g.fillRect(en.x + 20, en.y - 120, (int)(50 * (en.vida/(double)en.maxVida)), 5);
+                    }
                 }
 
                 g.setColor(Color.ORANGE); for(Rectangle tiro : fireballs) g.fillOval(tiro.x, tiro.y, tiro.width, tiro.height);
+                g.setColor(Color.LIGHT_GRAY); 
+                for(Rectangle tiro : bossShots) { g.fillRect(tiro.x, tiro.y, tiro.width, tiro.height); g.setColor(Color.WHITE); g.drawRect(tiro.x, tiro.y, tiro.width, tiro.height); g.setColor(Color.LIGHT_GRAY); }
 
                 BufferedImage spriteDraw = null;
                 if(currentAnim != null && index < currentAnim.length) { spriteDraw = currentAnim[index]; }
+                else if(currentAnim != null && currentAnim.length > 0) { spriteDraw = currentAnim[0]; }
                 
                 if(spriteDraw != null) { 
-                    int wChar = 300; int hChar = 300; 
-                    int offY = 185; int offX = 130; 
+                    int wChar = (int)(SPRITE_WIDTH * CHAR_SCALE); 
+                    int hChar = (int)(SPRITE_HEIGHT * CHAR_SCALE); 
+                    int offY = AJUSTE_VISUAL_HERO; 
+                    int offX = 125; 
+                    
                     if(isDamaged && damageFrames % 10 < 5) { } else {
                         if(dir == 1) g.drawImage(spriteDraw, x - offX, y - offY, wChar, hChar, null); 
                         else g.drawImage(spriteDraw, x + offX + 40, y - offY, -wChar, hChar, null); 
@@ -611,21 +816,15 @@ public class Game extends Canvas implements Runnable, KeyListener {
                 } 
                 else { g.setColor(Color.RED); g.fillRect(x, y-60, 60, 80); }
 
-                if(debugMode) {
-                   if(shockwaveBox != null && shockwaveFrames > 0) {
-                       g.setColor(new Color(255,0,0,100));
-                       g.fillRect(shockwaveBox.x, shockwaveBox.y, shockwaveBox.width, shockwaveBox.height);
-                       shockwaveFrames--;
-                   }
+                if(debugMode && shockwaveBox != null && shockwaveFrames > 0) {
+                       g.setColor(new Color(255,0,0,100)); g.fillRect(shockwaveBox.x, shockwaveBox.y, shockwaveBox.width, shockwaveBox.height); shockwaveFrames--;
                 }
 
-                // HUD JOGADOR
                 if(life > 0) {
                     g.setColor(Color.BLACK); g.fillRect(18, 18, 204, 24); g.setColor(Color.RED); g.fillRect(20, 20, 200, 20); g.setColor(Color.GREEN); g.fillRect(20, 20, life * 2, 20);
                     g.setFont(new Font("Arial", Font.BOLD, 20)); g.setColor(Color.WHITE); g.drawString("Fase: " + nivel, 20, 65);
                 }
 
-                // HUD BOSS
                 if(bossAtual != null) {
                     g.setColor(Color.BLACK); g.fillRect(WIDTH*SCALE/2 - 200, 50, 400, 30);
                     g.setColor(Color.RED); g.fillRect(WIDTH*SCALE/2 - 200, 50, (int)(400 * (bossAtual.vida / (double)bossAtual.maxVida)), 30);
@@ -639,8 +838,7 @@ public class Game extends Canvas implements Runnable, KeyListener {
                     drawCenteredString(g, "PAUSADO", WIDTH*SCALE, HEIGHT*SCALE/2);
                 }
 
-                if(life <= 0) { g.setFont(new Font("Arial", Font.BOLD, 50)); g.setColor(Color.RED); drawCenteredString(g, "GAME OVER", WIDTH*SCALE, HEIGHT*SCALE/2); g.setFont(new Font("Arial", Font.BOLD, 20)); drawCenteredString(g, "Enter para reiniciar", WIDTH*SCALE, HEIGHT*SCALE/2 + 60); }
-                else if(showMessageTime > 0) { 
+                if(showMessageTime > 0) { 
                     g.setFont(new Font("Arial", Font.BOLD, 40)); g.setColor(Color.WHITE); 
                     if(nivel == 4) drawCenteredString(g, "BOSS FINAL!", WIDTH*SCALE, HEIGHT*SCALE/2);
                     else drawCenteredString(g, "Fase " + nivel + " - Vida Restaurada!", WIDTH*SCALE, HEIGHT*SCALE/2);
@@ -663,16 +861,20 @@ public class Game extends Canvas implements Runnable, KeyListener {
             if(e.getKeyCode() == KeyEvent.VK_DOWN || e.getKeyCode() == KeyEvent.VK_S) { currentOption++; if(currentOption >= menuOptions.length) currentOption = 0; }
             if(e.getKeyCode() == KeyEvent.VK_UP || e.getKeyCode() == KeyEvent.VK_W) { currentOption--; if(currentOption < 0) currentOption = menuOptions.length - 1; }
         }
+        else if(gameState.equals("GAME_OVER")) {
+            if(e.getKeyCode() == KeyEvent.VK_DOWN || e.getKeyCode() == KeyEvent.VK_S) { currentOption++; if(currentOption >= gameOverOptions.length) currentOption = 0; }
+            if(e.getKeyCode() == KeyEvent.VK_UP || e.getKeyCode() == KeyEvent.VK_W) { currentOption--; if(currentOption < 0) currentOption = gameOverOptions.length - 1; }
+        }
         else if(gameState.equals("CHAR_SELECT")) {
             if(e.getKeyCode() == KeyEvent.VK_RIGHT || e.getKeyCode() == KeyEvent.VK_D) { charSelecionado++; if(charSelecionado>2) charSelecionado=0; carregarPersonagem(); }
             if(e.getKeyCode() == KeyEvent.VK_LEFT || e.getKeyCode() == KeyEvent.VK_A) { charSelecionado--; if(charSelecionado<0) charSelecionado=2; carregarPersonagem(); }
         }
         else if(gameState.equals("GAME")) {
-            if(e.getKeyCode() == KeyEvent.VK_ESCAPE) isPaused = !isPaused;
+            if(e.getKeyCode() == KeyEvent.VK_SPACE) isPaused = !isPaused; 
             if(isPaused) return;
             if(e.getKeyCode() == KeyEvent.VK_D || e.getKeyCode() == KeyEvent.VK_RIGHT) right = true;
             else if(e.getKeyCode() == KeyEvent.VK_A || e.getKeyCode() == KeyEvent.VK_LEFT) left = true;
-            else if(e.getKeyCode() == KeyEvent.VK_W || e.getKeyCode() == KeyEvent.VK_SPACE) jump = true;
+            else if(e.getKeyCode() == KeyEvent.VK_W || e.getKeyCode() == KeyEvent.VK_UP) jump = true; 
             else if(e.getKeyCode() == KeyEvent.VK_E || e.getKeyCode() == KeyEvent.VK_Q) attack = true;
         }
     }
@@ -681,20 +883,27 @@ public class Game extends Canvas implements Runnable, KeyListener {
         if(gameState.equals("MENU")) {
             if(e.getKeyCode() == KeyEvent.VK_ENTER) {
                 if(currentOption == 0) { nivel=1; life=100; iniciarNivel(1); gameState = "GAME"; } 
-                else if(currentOption == 1) gameState = "CHAR_SELECT";
-                else if(currentOption == 2) gameState = "CREDITS";
-                else if(currentOption == 3) System.exit(0); 
+                else if(currentOption == 1) gameState = "INSTRUCTIONS"; 
+                else if(currentOption == 2) gameState = "CHAR_SELECT";
+                else if(currentOption == 3) gameState = "CREDITS";
+                else if(currentOption == 4) System.exit(0); 
             }
         }
-        else if(gameState.equals("CHAR_SELECT") || gameState.equals("CREDITS")) {
+        else if(gameState.equals("GAME_OVER")) {
+            if(e.getKeyCode() == KeyEvent.VK_ENTER) {
+                if(currentOption == 0) { nivel=1; life=100; isDead=false; isRunning=true; iniciarNivel(1); gameState = "GAME"; } 
+                else if(currentOption == 1) { gameState = "CHAR_SELECT"; }
+            }
+        }
+        else if(gameState.equals("CHAR_SELECT") || gameState.equals("CREDITS") || gameState.equals("INSTRUCTIONS")) {
             if(e.getKeyCode() == KeyEvent.VK_ENTER) { gameState = "MENU"; }
         }
         else if(gameState.equals("GAME")) {
             if(e.getKeyCode() == KeyEvent.VK_D || e.getKeyCode() == KeyEvent.VK_RIGHT) right = false;
             else if(e.getKeyCode() == KeyEvent.VK_A || e.getKeyCode() == KeyEvent.VK_LEFT) left = false;
-            else if(e.getKeyCode() == KeyEvent.VK_W || e.getKeyCode() == KeyEvent.VK_SPACE) jump = false;
+            else if(e.getKeyCode() == KeyEvent.VK_W || e.getKeyCode() == KeyEvent.VK_UP) jump = false;
             else if(e.getKeyCode() == KeyEvent.VK_E || e.getKeyCode() == KeyEvent.VK_Q) { attack = false; attackPressed = false; } 
-            if(life <= 0 || nivel == 5) { if(e.getKeyCode() == KeyEvent.VK_ENTER) { iniciarNivel(1); life=100; gameState="GAME"; } }
+            if(life <= 0 && nivel == 5) { if(e.getKeyCode() == KeyEvent.VK_ENTER) { iniciarNivel(1); life=100; gameState="GAME"; } }
         }
     }
     public void keyTyped(KeyEvent e) {}
