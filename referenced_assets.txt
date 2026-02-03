@@ -1,0 +1,12 @@
+./Game.java:assets/Backgound 3.png
+./Game.java:assets/Background 1.png
+./Game.java:assets/Background 2.png
+./Game.java:assets/Background 3.png
+./Game.java:assets/Background1.png
+./Game.java:assets/Background2.png
+./Game.java:assets/Menu.png
+./Game.java:assets/inimgos/mago_evil/
+./Game.java:assets/inimgos/minotaur_1boss/
+./Game.java:assets/inimgos/skeletons/Skeleton_Warrior/
+./Game.java:assets/menu.png
+./Game.java:assets/players/

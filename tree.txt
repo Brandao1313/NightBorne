@@ -1,0 +1,1520 @@
+.:
+total 92
+drwxrwxr-x  4 ubuntu ubuntu  4096 Feb  1 15:38 .
+drwxr-x---+ 31 ubuntu ubuntu  4096 Feb  1 13:43 ..
+drwxrwxr-x  7 ubuntu ubuntu  4096 Feb  1 13:46 .git
+-rw-rw-r--  1 ubuntu ubuntu  1023 Feb  1 15:34 Game$Inimigo.class
+-rw-rw-r--  1 ubuntu ubuntu  1356 Feb  1 15:34 Game$Particle.class
+-rw-rw-r--  1 ubuntu ubuntu  2379 Feb  1 15:34 Game$Sound.class
+-rw-rw-r--  1 ubuntu ubuntu 20430 Feb  1 15:34 Game.class
+-rw-rw-r--  1 ubuntu ubuntu 33522 Feb  1 15:34 Game.java
+-rw-rw-r--  1 ubuntu ubuntu  1605 Feb  1 15:34 Spritesheet.class
+-rw-rw-r--  1 ubuntu ubuntu   928 Jan 23 10:08 Spritesheet.java
+drwxrwxr-x  4 ubuntu ubuntu  4096 Feb  1 00:14 assets
+-rw-rw-r--  1 ubuntu ubuntu     0 Feb  1 15:38 tree.txt
+
+./.git:
+total 76
+drwxrwxr-x   7 ubuntu ubuntu  4096 Feb  1 13:46 .
+drwxrwxr-x+   4 ubuntu ubuntu  4096 Feb  1 15:38 ..
+-rw-rw-r--   1 ubuntu ubuntu 10200 Jan 28 18:22 COMMIT_EDITMSG
+-rw-rw-r--   1 ubuntu ubuntu    21 Jan 26 16:43 HEAD
+-rw-rw-r--   1 ubuntu ubuntu    41 Jan 26 16:59 ORIG_HEAD
+-rw-rw-r--   1 ubuntu ubuntu   310 Feb  1 13:46 config
+-rw-rw-r--   1 ubuntu ubuntu    73 Jan 26 16:41 description
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 26 16:41 hooks
+-rw-rw-r--   1 ubuntu ubuntu 19723 Jan 28 18:22 index
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 26 16:41 info
+drwxrwxr-x   3 ubuntu ubuntu  4096 Jan 26 16:42 logs
+drwxrwxr-x 171 ubuntu ubuntu  4096 Jan 28 18:22 objects
+drwxrwxr-x   4 ubuntu ubuntu  4096 Jan 26 16:41 refs
+
+./.git/hooks:
+total 72
+drwxrwxr-x 2 ubuntu ubuntu 4096 Jan 26 16:41 .
+drwxrwxr-x+ 7 ubuntu ubuntu 4096 Feb  1 13:46 ..
+-rwxrwxr-x 1 ubuntu ubuntu  478 Jan 26 16:41 applypatch-msg.sample
+-rwxrwxr-x 1 ubuntu ubuntu  896 Jan 26 16:41 commit-msg.sample
+-rwxrwxr-x 1 ubuntu ubuntu 4726 Jan 26 16:41 fsmonitor-watchman.sample
+-rwxrwxr-x 1 ubuntu ubuntu  189 Jan 26 16:41 post-update.sample
+-rwxrwxr-x 1 ubuntu ubuntu  424 Jan 26 16:41 pre-applypatch.sample
+-rwxrwxr-x 1 ubuntu ubuntu 1649 Jan 26 16:41 pre-commit.sample
+-rwxrwxr-x 1 ubuntu ubuntu  416 Jan 26 16:41 pre-merge-commit.sample
+-rwxrwxr-x 1 ubuntu ubuntu 1374 Jan 26 16:41 pre-push.sample
+-rwxrwxr-x 1 ubuntu ubuntu 4898 Jan 26 16:41 pre-rebase.sample
+-rwxrwxr-x 1 ubuntu ubuntu  544 Jan 26 16:41 pre-receive.sample
+-rwxrwxr-x 1 ubuntu ubuntu 1492 Jan 26 16:41 prepare-commit-msg.sample
+-rwxrwxr-x 1 ubuntu ubuntu 2783 Jan 26 16:41 push-to-checkout.sample
+-rwxrwxr-x 1 ubuntu ubuntu 2308 Jan 26 16:41 sendemail-validate.sample
+-rwxrwxr-x 1 ubuntu ubuntu 3650 Jan 26 16:41 update.sample
+
+./.git/info:
+total 12
+drwxrwxr-x 2 ubuntu ubuntu 4096 Jan 26 16:41 .
+drwxrwxr-x+ 7 ubuntu ubuntu 4096 Feb  1 13:46 ..
+-rw-rw-r-- 1 ubuntu ubuntu  240 Jan 26 16:41 exclude
+
+./.git/logs:
+total 16
+drwxrwxr-x 3 ubuntu ubuntu 4096 Jan 26 16:42 .
+drwxrwxr-x+ 7 ubuntu ubuntu 4096 Feb  1 13:46 ..
+-rw-rw-r-- 1 ubuntu ubuntu  944 Jan 28 18:22 HEAD
+drwxrwxr-x 3 ubuntu ubuntu 4096 Jan 26 16:43 refs
+
+./.git/logs/refs:
+total 12
+drwxrwxr-x 3 ubuntu ubuntu 4096 Jan 26 16:43 .
+drwxrwxr-x+ 3 ubuntu ubuntu 4096 Jan 26 16:42 ..
+drwxrwxr-x 2 ubuntu ubuntu 4096 Jan 26 16:43 heads
+
+./.git/logs/refs/heads:
+total 12
+drwxrwxr-x 2 ubuntu ubuntu 4096 Jan 26 16:43 .
+drwxrwxr-x+ 3 ubuntu ubuntu 4096 Jan 26 16:43 ..
+-rw-rw-r-- 1 ubuntu ubuntu  587 Jan 28 18:22 main
+
+./.git/objects:
+total 684
+drwxrwxr-x 171 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+   7 ubuntu ubuntu 4096 Feb  1 13:46 ..
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 00
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:42 03
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 04
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 06
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 07
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 08
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 09
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 0a
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 0c
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 0d
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 0e
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 0f
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 10
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 14
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 17
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 18
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 19
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 1b
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 1c
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 1d
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 1e
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 1f
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 21
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 24
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 26
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 27
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 29
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 2a
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 2b
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 2d
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 2e
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 2f
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 30
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 38
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 39
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 3a
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 3b
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 3c
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 3d
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 3f
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 40
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 42
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 44
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 45
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 46
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:42 48
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 49
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 4a
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 4b
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 4c
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 4d
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 4e
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 50
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 51
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 53
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 54
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 55
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 57
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 58
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 59
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 5a
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 5c
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 5d
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 5e
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 5f
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 60
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 64
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 66
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 67
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 68
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 69
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 6a
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 6b
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 6d
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 6f
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 70
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 71
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 74
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 76
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 77
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 78
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 79
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 7a
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 7b
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 7d
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 7f
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 81
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 83
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 84
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 85
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 86
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 88
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 8b
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 8c
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 8d
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 8f
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 91
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 92
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 94
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 95
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 96
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 97
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 99
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 9a
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 9b
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 9c
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 9e
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 9f
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 a1
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 a2
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 a6
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 a7
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 a8
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 aa
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 ab
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 ac
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 ad
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 ae
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 af
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 b0
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 b2
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 b6
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:42 b7
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 b8
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 b9
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 ba
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 bb
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 bc
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 bd
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 bf
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 c0
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 c1
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 c2
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 c3
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 c5
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 c6
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 c7
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 c9
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 ca
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 cc
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 ce
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 cf
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 d2
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 d3
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 d4
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 d5
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 d7
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 d8
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 d9
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 da
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 dc
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 de
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 df
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 e2
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 e3
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 e5
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 e8
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 ea
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 ec
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 ed
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 f4
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 f6
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 f7
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 f8
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 fa
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 fc
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 info
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 pack
+
+./.git/objects/00:
+total 36
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 10010 Jan 28 18:22 3b8169e4c96e1fca6bd71f78f60bf0b2a60d57
+-r--r--r--   1 ubuntu ubuntu 14338 Jan 28 18:22 960cc2045a0feda329e279195daa91d0b2200d
+
+./.git/objects/03:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:42 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  241 Jan 26 16:42 0779b45ffcfe0451d1d8c338e39c59a48d6256
+
+./.git/objects/04:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu   86 Jan 28 18:22 a51fd59ab93c482019627a596e67d49293d3d7
+-r--r--r--   1 ubuntu ubuntu 8060 Jan 28 18:22 b8c9137c0947f2704ddbc502e2eb8995331753
+
+./.git/objects/06:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 3321 Jan 26 16:41 9bb22111af195e8ff54f2046fe06457b875fe0
+-r--r--r--   1 ubuntu ubuntu 5177 Jan 28 18:22 9c671093e6ec41cc484a8908955c9fd0928860
+
+./.git/objects/07:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 11435 Jan 28 18:22 3a968cd6067e7d405ec3a75c2a162fec27ef91
+
+./.git/objects/08:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 7845 Jan 28 18:22 5765c6974dca9d3eb2bc10800f12a1414c6fe2
+-r--r--r--   1 ubuntu ubuntu  105 Jan 28 18:22 7e9f8078810c543a0f4186b35da1a8697a14bf
+
+./.git/objects/09:
+total 48
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  9204 Jan 28 18:22 15959d26221ed0f61d6ebbb5a8b4024514c0b3
+-r--r--r--   1 ubuntu ubuntu  3818 Jan 28 18:22 60230d7942d7d94fbd7250697764b31aaef27e
+-r--r--r--   1 ubuntu ubuntu  9037 Jan 26 16:41 75e4f108a26a51e0bf68db8ae1bc3b22cc9fd1
+-r--r--r--   1 ubuntu ubuntu 10296 Jan 28 18:22 c3bcd58c652f1075a0eb0053de13e37210be87
+
+./.git/objects/0a:
+total 28
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 12093 Jan 28 18:22 b90bc8957f3ad02c5cd5da987027b3fef191b9
+-r--r--r--   1 ubuntu ubuntu  4528 Jan 26 16:41 bf6369cd5c4c94a5d02c753e62937499630a5f
+
+./.git/objects/0c:
+total 1888
+drwxrwxr-x   2 ubuntu ubuntu    4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu    4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 1911005 Jan 26 16:41 310123938162a8a333b826583c2d3fe6accc6d
+-r--r--r--   1 ubuntu ubuntu    5724 Jan 28 18:22 4a5dae0c5c407d2f5e269c77cc62445a0b8a14
+-r--r--r--   1 ubuntu ubuntu     186 Jan 28 18:22 90cba33413d5def8f64f69a63ec96b61130be3
+
+./.git/objects/0d:
+total 28
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 6435 Jan 28 18:22 2d3d916d9e29b2266d497acf50c74c12edfad2
+-r--r--r--   1 ubuntu ubuntu  496 Jan 28 18:22 34891d0fdc3f55730fa45b106f52af738f44d6
+-r--r--r--   1 ubuntu ubuntu 8064 Jan 28 18:22 9284fb258793f97a9da46ece8f7fdf730e28e3
+
+./.git/objects/0e:
+total 84
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 65204 Jan 28 18:22 2d55f36a561a2f4241b12b4936a9bd697bf792
+-r--r--r--   1 ubuntu ubuntu 10791 Jan 28 18:22 9ccac94b9a951e07e06824726cad030e0cc30c
+
+./.git/objects/0f:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 2339 Jan 26 16:41 488f8c65c512ed9864c648cf81aec75fe94bd8
+
+./.git/objects/10:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 10213 Jan 28 18:22 d6c74908a6a844bb1599e6a2145bec8182bc0f
+
+./.git/objects/14:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  217 Jan 28 18:22 d0733b8f720ff53873e97f49a80aa06ad5522c
+
+./.git/objects/16:
+total 32
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  5133 Jan 28 18:22 22f60c2ebf624246ab37af9432dca676aa9f49
+-r--r--r--   1 ubuntu ubuntu 12473 Jan 28 18:22 3ee5f74d46df9273f86e8eb6cff2d6a7bc13bb
+
+./.git/objects/17:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 4008 Jan 28 18:22 1cda09a9285aeb7867527f3a40244e075d4ff7
+
+./.git/objects/18:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  169 Jan 28 18:22 1b938991d6c9fad45250cf45ec0189beceaeb8
+-r--r--r--   1 ubuntu ubuntu 2822 Jan 28 18:22 4de305cbcc9818dcaaf287867ca170e8d0af0b
+
+./.git/objects/19:
+total 24
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 8513 Jan 28 18:22 6d6ca19772db5aa015d109f83880092d19aa4a
+-r--r--r--   1 ubuntu ubuntu  943 Jan 28 18:22 dd8402b6c45e8b343e2b53e241aeaacc369d08
+
+./.git/objects/1b:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  868 Jan 28 18:22 d051c2b14d1a8c4379737496d897842a445eb5
+
+./.git/objects/1c:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 7880 Jan 28 18:22 35d26e3c93115081a9f6e59886a5d79d24f3ef
+
+./.git/objects/1d:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 6076 Jan 28 18:22 b22fb900e740fa43365d9d5f4f70ba4f163f62
+
+./.git/objects/1e:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 5197 Jan 28 18:22 164d4c86860d941e30d4d99b1fd433f7f144e7
+
+./.git/objects/1f:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 6350 Jan 28 18:22 3b43d508e35944629bf2ceda15fe20703f6841
+
+./.git/objects/21:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  168 Jan 28 18:22 f306ead679af5e249f77c51fa157dea08e28e2
+
+./.git/objects/24:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 8218 Jan 28 18:22 381fd8b236fe256bc357db91047965d22105e1
+
+./.git/objects/26:
+total 28
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 7841 Jan 28 18:22 24e2823f31cc8433078c5af242dfc8190eb69c
+-r--r--r--   1 ubuntu ubuntu 3470 Jan 28 18:22 6743bedbb3251671a614342bef6731ba1e8631
+-r--r--r--   1 ubuntu ubuntu 7733 Jan 28 18:22 d0873dad79cc422d0ba5fb79c127da771f02f3
+
+./.git/objects/27:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 3153 Jan 26 16:41 6c90a63964f3b22d3737bc6c94190db3fe3a4a
+
+./.git/objects/29:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 10962 Jan 28 18:22 5af6290f19654aebe7d7d3e5bc74e0e85a176b
+
+./.git/objects/2a:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 2537 Jan 28 18:22 ccbff7beabc113d20055706a8fbbe9131515f9
+
+./.git/objects/2b:
+total 28
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  8085 Jan 28 18:22 2f4d8b3cf87cce3356e59449bef8f70e9a8318
+-r--r--r--   1 ubuntu ubuntu 11356 Jan 28 18:22 5f53fa400bd3001a95a83f747ee5acf2a1ea76
+
+./.git/objects/2d:
+total 24
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 4495 Jan 28 18:22 28d960e09939eb9f13f684c775461cac0e35ac
+-r--r--r--   1 ubuntu ubuntu 4569 Jan 28 18:22 b5af08854abdf728a995f10a3a7dcdfe64e06f
+
+./.git/objects/2e:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  140 Jan 28 18:22 3abdf076d9979904744b031f06812e2538b16b
+
+./.git/objects/2f:
+total 24
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 13911 Jan 28 18:22 68a889d23005232949d0c57e85506d9ec6d431
+
+./.git/objects/30:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 6811 Jan 28 18:22 87af74af99b91fc2814d95371c3b81e04643f9
+
+./.git/objects/38:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 7532 Jan 28 18:22 e26e9d804377f2166fd8e5afd446167c2a1453
+
+./.git/objects/39:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 5951 Jan 28 18:22 8a7db5ea567b298a06e9aa52d32da388978b50
+
+./.git/objects/3a:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 5291 Jan 28 18:22 24ba7e46740d0385f8eac0b33e3ce1356527a5
+
+./.git/objects/3b:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  138 Jan 28 18:22 6ea6d2d8f3d5a54a885cfaab8e98d9e7db63d5
+
+./.git/objects/3c:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  210 Jan 28 18:22 99f1a405835943c18c740283dce9c713d5d153
+
+./.git/objects/3d:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 5339 Jan 28 18:22 7c62203049e51b0d7d970d4ffa5d67fefef87c
+
+./.git/objects/3f:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 5086 Jan 28 18:22 35e61f3c2145aa603a33960fa1c375eb1c3f12
+
+./.git/objects/40:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 6589 Jan 28 18:22 7632c5d39f550351bbd767ff07e9f3f80c389b
+
+./.git/objects/42:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  246 Jan 28 18:22 80d1ded130ab6dd1dc4e77228a2eb30427e7ca
+
+./.git/objects/44:
+total 160
+drwxrwxr-x   2 ubuntu ubuntu   4096 Jan 26 16:41 .
+drwxrwxr-x+ 171 ubuntu ubuntu   4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 151810 Jan 28 18:22 45f2a91234e3ed3592c645d21828a2fffe7425
+
+./.git/objects/45:
+total 24
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  920 Jan 28 18:22 cf7421cc31df5fa22bcc47ca4e330a2bc3a318
+-r--r--r--   1 ubuntu ubuntu 9613 Jan 28 18:22 e6ea6052b9dc82807ebed91d5e50d8fc31c774
+
+./.git/objects/46:
+total 28
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 6131 Jan 28 18:22 1cad919cf5fc5121c51445ae7896b699a708ee
+-r--r--r--   1 ubuntu ubuntu 9315 Jan 28 18:22 2dd6770badee6d2932d934c288cf9e6ec4e934
+
+./.git/objects/48:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:42 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  110 Jan 26 16:42 306f614bb627da71f515125b7045982f8011c9
+
+./.git/objects/49:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 1411 Jan 26 16:41 84617f7e410e994d7710647a7e450a46304686
+
+./.git/objects/4a:
+total 24
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 6973 Jan 28 18:22 56060ff7782467779f0e62dd7489926fa7b16d
+-r--r--r--   1 ubuntu ubuntu  130 Jan 28 18:22 7954341598a79ea5e26b2b44b3d38da0209d8e
+-r--r--r--   1 ubuntu ubuntu 2547 Jan 28 18:22 8463ff92c29d5b1a72e9915dbd19c9d3ed6526
+
+./.git/objects/4b:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 11588 Jan 28 18:22 4e40b874f465af8602115f5fe16a3638cb3536
+
+./.git/objects/4c:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 2834 Jan 28 18:22 3e816cc8730cfcba037a7069e290e1fa8ec525
+
+./.git/objects/4d:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  104 Jan 28 18:22 8cf11a567a525abb96f8c1562152ec6c4ebd4e
+
+./.git/objects/4e:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 1320 Jan 26 16:41 9328f5a2e524a1f9a6b0fd128391dc1e841138
+
+./.git/objects/50:
+total 28
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  1845 Jan 26 16:41 03d284ee8dd120c17dff013f0b95ebdbbcfecc
+-r--r--r--   1 ubuntu ubuntu  3375 Jan 26 16:41 3c25605b674429ef481377403d2b5bec7e4024
+-r--r--r--   1 ubuntu ubuntu 11679 Jan 28 18:22 e117229d0920f907b0f4aeb92a40c00c7d5cd2
+
+./.git/objects/51:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 1461 Jan 28 18:22 357fe978146d2e230201b5e55e009e74bee53d
+
+./.git/objects/53:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 5566 Jan 26 16:41 3fe37cda9ee9e46e72287763cb0987a65fcfea
+
+./.git/objects/54:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 1329 Jan 28 18:22 84ca17810aa199beeb2fcdcd1cdf7b321da91a
+
+./.git/objects/55:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 5152 Jan 28 18:22 4657f773b2749cd2245b647f8701b7e17b642a
+
+./.git/objects/57:
+total 32
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 3490 Jan 26 16:41 6db5b944396522e93eec42b1d3eedfadda31fe
+-r--r--r--   1 ubuntu ubuntu 9292 Jan 28 18:22 88288524fd2f5328923e9f18bb2c93ae199503
+-r--r--r--   1 ubuntu ubuntu  245 Jan 28 18:22 aebc7ebd4bb7f87ae70b10fbb9b2c7f6681fa1
+-r--r--r--   1 ubuntu ubuntu  196 Jan 28 18:22 ec5a92dbef2ba72492e677442f048c808ac6c2
+
+./.git/objects/58:
+total 28
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 10369 Jan 28 18:22 00890de3cc6a723a7e3450c94f87cbf92d75f4
+-r--r--r--   1 ubuntu ubuntu  5980 Jan 28 18:22 166b364089c85ac5896b9ce121e2a1762da184
+
+./.git/objects/59:
+total 24
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 13397 Jan 28 18:22 c95fc2230cee52c3f9b5830954901002a98590
+
+./.git/objects/5a:
+total 28
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  189 Jan 28 18:22 4e665dcf63345cff2957300f0ba11bc634b101
+-r--r--r--   1 ubuntu ubuntu 5898 Jan 26 16:41 75835d73e2c3c5f00142a482a6891a4f66e5cb
+-r--r--r--   1 ubuntu ubuntu 6692 Jan 28 18:22 b53ae9ff8c852dd897b831acd4e10504ee4d51
+
+./.git/objects/5c:
+total 32
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 10874 Jan 28 18:22 52cf3c89a8ce59e8ab5eada7ab219318be36f3
+-r--r--r--   1 ubuntu ubuntu 10819 Jan 28 18:22 ffd62fd0b675f2e8168e6035c2d26c0d94270c
+
+./.git/objects/5d:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 3125 Jan 28 18:22 19c40c26d5687e85d118032dd4274904922812
+-r--r--r--   1 ubuntu ubuntu 6182 Jan 28 18:22 7b1e3d2c3b38050e7a3c5ee06edcf5f41e1ef5
+
+./.git/objects/5e:
+total 48
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 27300 Jan 26 16:41 8d1ad3c0d630131b8a3767aaa2fa4625b81cf3
+-r--r--r--   1 ubuntu ubuntu 12014 Jan 28 18:22 e07751a12974b4bd8ecea455fe9243bd439b39
+
+./.git/objects/5f:
+total 32
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 8325 Jan 28 18:22 4bbf450b62f34fff5b7b641a7dc4acbf7a8ad2
+-r--r--r--   1 ubuntu ubuntu 8919 Jan 28 18:22 f1fc0fbb5a20e7d555f5ccc1dc504ee6c14f7e
+
+./.git/objects/60:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 6076 Jan 28 18:22 d8518a61e6841bca17e5839d8b3572faf0a828
+
+./.git/objects/64:
+total 28
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 16679 Jan 28 18:22 e5590e8249cd94bf620ec14be5f9fb80eb73e2
+
+./.git/objects/66:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 5501 Jan 28 18:22 d1ab0fd3f868711b387b596413c33c79a4b736
+
+./.git/objects/67:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  139 Jan 28 18:22 8740402662c51261fa4a7e791acdc8012998c9
+
+./.git/objects/68:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 9922 Jan 28 18:22 3fe915b4d62de28e51259f8f8e8ac2057613af
+
+./.git/objects/69:
+total 28
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  5881 Jan 28 18:22 4beddbb8568859769d560ad9c17c79af2bed9f
+-r--r--r--   1 ubuntu ubuntu 10457 Jan 28 18:22 97170b85c10c5cda3e6036b6973da1c9a43b01
+
+./.git/objects/6a:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 4971 Jan 28 18:22 426ee1acc6d528d1ef7b8026ab6f97ef403bd5
+-r--r--r--   1 ubuntu ubuntu 2197 Jan 28 18:22 ca6e8440202ef1396363d5068a9c925982012d
+
+./.git/objects/6b:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 1511 Jan 28 18:22 19d2befd84586782b0ea5b6de3b214d3e4b206
+-r--r--r--   1 ubuntu ubuntu 7587 Jan 28 18:22 440a59e5d5c9048438d12958878f2a7505322f
+
+./.git/objects/6d:
+total 40
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu   905 Jan 28 18:22 068fb210e3a925c41523269cb29146588b271c
+-r--r--r--   1 ubuntu ubuntu  9486 Jan 28 18:22 4b798f5f1f26494e81ac12c37b4bfbf069e26e
+-r--r--r--   1 ubuntu ubuntu 12348 Jan 28 18:22 f301313c23588961e8873dafd3cb9a916e768f
+
+./.git/objects/6f:
+total 24
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 9358 Jan 28 18:22 4919f2f2ef2e4e822f65d964488c39cea96d61
+-r--r--r--   1 ubuntu ubuntu 2363 Jan 26 16:41 cd9218d80fb6cd6f7180aa365e33bc6f78e953
+
+./.git/objects/70:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 4296 Jan 26 16:41 af198b790b9ab598fdab7386be174db2fae43e
+-r--r--r--   1 ubuntu ubuntu 2403 Jan 26 16:41 ed955825eb5378c2cb9a1a9962bb0e87ffa888
+
+./.git/objects/71:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 1526 Jan 26 16:41 019618283e9dea77308d2b52cd72db2cd95353
+
+./.git/objects/74:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 4171 Jan 28 18:22 e5d08ab0532acf45c0bbe1a34c11713175eec5
+
+./.git/objects/76:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 8285 Jan 28 18:22 7aff2b3bfd85803c69a21768eb957d78c0fdea
+
+./.git/objects/77:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 1138 Jan 26 16:41 b7dc9051dc8ca47e0c532505c35a931d3d48b9
+
+./.git/objects/78:
+total 28
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 15040 Jan 28 18:22 05dbad0d492dfa5716dc790b6ff73ae0e23284
+-r--r--r--   1 ubuntu ubuntu  1461 Jan 26 16:41 d42f1d2b5edb2d8f4e768a5186a26e1d02e9ff
+
+./.git/objects/79:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 5267 Jan 28 18:22 fd438924f3a56223fda1c69a6dccb6174c990f
+
+./.git/objects/7a:
+total 24
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  1452 Jan 28 18:22 011bb36632b99d8a93436f5e2448ce0a4676ab
+-r--r--r--   1 ubuntu ubuntu 12042 Jan 28 18:22 925d726d38a83d7d0445e23f12869eda7efd7f
+
+./.git/objects/7b:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 5690 Jan 28 18:22 acdce352c94bf9caf1ed41c8a83ac50c1c0241
+
+./.git/objects/7d:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  894 Jan 28 18:22 8358ab7b8cb8db85f1559fd17c34ef839f5b1f
+
+./.git/objects/7f:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 5725 Jan 28 18:22 8a544bbd0172d0c9c4a9815d2750e1fcaf4eec
+-r--r--r--   1 ubuntu ubuntu 3190 Jan 28 18:22 dc9521ce677379451617b501bff61b86b43ec7
+
+./.git/objects/81:
+total 24
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  107 Jan 28 18:22 34c79ff27830a877ed98d44e143d61b33ba77a
+-r--r--r--   1 ubuntu ubuntu 7986 Jan 28 18:22 3fe523a34dbb7301b8ccbb0f3351c4dd4c834d
+-r--r--r--   1 ubuntu ubuntu  730 Jan 26 16:42 f79b5d1bf5373dda3ffd97e9885512b330871f
+
+./.git/objects/83:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  265 Jan 28 18:22 51218dc147808c02d1e5bc98c1b70d3c5fc4fb
+
+./.git/objects/84:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 1088 Jan 28 18:22 abcfa6563b0d8fe37da1f8028dd990c0275b54
+
+./.git/objects/85:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 10972 Jan 28 18:22 814e3d9cd309c87bce563379f6942dc51a7e65
+
+./.git/objects/86:
+total 24
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 12670 Jan 28 18:22 3eb9bb94f295361686d5980968ea8513f6f231
+
+./.git/objects/88:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 5575 Jan 26 16:41 60fab5c70e563dc177c086880b606ccea9276b
+
+./.git/objects/8b:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 3535 Jan 26 16:41 53f72ebdeeaeb13c4a0bbe1a9f260d2a30d861
+-r--r--r--   1 ubuntu ubuntu  140 Jan 28 18:22 791039bd14b4ce8c73e311328a690686f74465
+
+./.git/objects/8c:
+total 24
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 4472 Jan 28 18:22 2abd31445fd98a0e628dd939707c1fbda5cdd2
+-r--r--r--   1 ubuntu ubuntu 7245 Jan 28 18:22 ae820648d429b759c51a20304bf84966c339e3
+
+./.git/objects/8d:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  168 Jan 28 18:22 5818adf8ddd6f55532e6e14625d30f30792c18
+
+./.git/objects/8f:
+total 720
+drwxrwxr-x   2 ubuntu ubuntu   4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu   4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 712565 Jan 28 18:22 0da920541fa7352551715be55ad6cd81b3e1ff
+-r--r--r--   1 ubuntu ubuntu   5313 Jan 28 18:22 38892ce849a05b9afa8a669fea9a3dc606ad29
+-r--r--r--   1 ubuntu ubuntu   6772 Jan 28 18:22 eef30b46cf943b4ed02f5be24e6d37fb9b2613
+
+./.git/objects/91:
+total 24
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 14499 Jan 28 18:22 b18af108f4af01cd03d42e3a4df78f03853833
+
+./.git/objects/92:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 10572 Jan 28 18:22 8194f3472476eecddc07df5e8bfdb312b355c7
+
+./.git/objects/94:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 8139 Jan 28 18:22 b9bc37cdb87db6f306bf08af7b2f21e9723e76
+
+./.git/objects/95:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 8035 Jan 28 18:22 f3b05012813c8d363c871e58d0ac4085f9e6e4
+
+./.git/objects/96:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 8581 Jan 28 18:22 cfcedb2fe50ed0c269901d70f86616d21d4beb
+
+./.git/objects/97:
+total 28
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 14015 Jan 28 18:22 029a9b4283d293415247297010836db8e8e6c2
+-r--r--r--   1 ubuntu ubuntu   140 Jan 28 18:22 922674f28a9ad35bc127b9f72fe5df1aa75aa3
+
+./.git/objects/99:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 9598 Jan 28 18:22 7ccf784515a8e04b9800389d4fdc47a63c4b1d
+
+./.git/objects/9a:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  136 Jan 28 18:22 5044c56f63bdc234e035eceba6f4da819e0568
+-r--r--r--   1 ubuntu ubuntu 8075 Jan 28 18:22 a5591f9561e0de7ee4f66a7c6fe368e082ec4d
+
+./.git/objects/9b:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 8075 Jan 28 18:22 7ba0a73486191feb6bda3bdefd4f5ca85ad72f
+
+./.git/objects/9c:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 5910 Jan 28 18:22 b74268fca1a90ef02ebf6f75621ea8d8fa2ef7
+
+./.git/objects/9e:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  788 Jan 28 18:22 7d6c30c2871fe05fdb34b8a077863458b65a93
+
+./.git/objects/9f:
+total 28
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 8905 Jan 28 18:22 3f35824fcc59aceb0bbadf42599aa9cfce72f4
+-r--r--r--   1 ubuntu ubuntu 4937 Jan 28 18:22 a10a3473c74b4d701a5123fdb548fbb2987065
+
+./.git/objects/a1:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 1886 Jan 28 18:22 ba5820dbef025df49f659d0bd12e202f818fad
+
+./.git/objects/a2:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 10427 Jan 28 18:22 3c415c089ce0acc0ff7eec4e59370a96aa9c94
+
+./.git/objects/a6:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 2499 Jan 26 16:41 87228a697adb37c90f39f434e5d3216ce151cd
+
+./.git/objects/a7:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  113 Jan 28 18:22 be7635669b9c243ad25294a63e263d69d61d1b
+
+./.git/objects/a8:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 4783 Jan 28 18:22 a0f63a3043965db5934aa2102cb74e6fa7fb85
+
+./.git/objects/aa:
+total 24
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 10685 Jan 28 18:22 5e61d943ae958d5fc649e7d759c19efabbdcd1
+-r--r--r--   1 ubuntu ubuntu   271 Jan 28 18:22 d40877f0137b7f386ee0208125716154941738
+
+./.git/objects/ab:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  140 Jan 28 18:22 5595fdfab1fe638ac8477bff2637e9b60fbffb
+
+./.git/objects/ac:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  403 Jan 26 16:41 fae503529e05dc15bc50af9c9e2f466f42c6e1
+
+./.git/objects/ad:
+total 32
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  6631 Jan 28 18:22 053a983d6f90129d95434e4b5036e4fd4f1a54
+-r--r--r--   1 ubuntu ubuntu 14541 Jan 28 18:22 dc4bf0ab094cf1c623e152d961bc029fd5c1a6
+
+./.git/objects/ae:
+total 24
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 6959 Jan 28 18:22 142549dacf0739372cd97bd194c787cdeeaeac
+-r--r--r--   1 ubuntu ubuntu 2465 Jan 26 16:41 2fbcc4492b7032c92b7aa6c60d047d34879c68
+-r--r--r--   1 ubuntu ubuntu  237 Jan 28 18:22 43f20f0955bc91b523bc3d369402227c811af4
+
+./.git/objects/af:
+total 56
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 20729 Jan 28 18:22 17661d013f6f5cad52e9436da7f8cf194f6177
+-r--r--r--   1 ubuntu ubuntu  4738 Jan 28 18:22 bcf468b3f4c430db5b20e7022e2e6f55e75eed
+-r--r--r--   1 ubuntu ubuntu  2463 Jan 26 16:41 d184e72fa9d4537d66b2a042cb386b9cc0d9ab
+-r--r--r--   1 ubuntu ubuntu  8500 Jan 28 18:22 e58132b79c87f06f75493f99a7152f2739b0a8
+
+./.git/objects/b0:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 3135 Jan 28 18:22 ea5066eaf8d63eca3835733acdb4bfdc468e31
+
+./.git/objects/b2:
+total 180
+drwxrwxr-x   2 ubuntu ubuntu   4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu   4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 144019 Jan 26 16:41 67ae50b14b59ef20237077416c55733f0726a4
+-r--r--r--   1 ubuntu ubuntu   6452 Jan 28 18:22 a60eaf19921f81ba8e5acb147cb6f7b20f2297
+-r--r--r--   1 ubuntu ubuntu   3356 Jan 28 18:22 a7074d9d6d064f5377044576324ce68fcc5c05
+-r--r--r--   1 ubuntu ubuntu   3951 Jan 28 18:22 fa3ce29bb2891f0b4047b8730de8fc926e30bd
+-r--r--r--   1 ubuntu ubuntu   9730 Jan 28 18:22 ff24420a7549c33efab234f61a7619d2fc2796
+
+./.git/objects/b6:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 4120 Jan 28 18:22 9c5a067e5b81cacb3f3a2e42858ab72e8aa33f
+
+./.git/objects/b7:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:42 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  111 Jan 26 16:42 3f22370571055485ad1ed87e1d40286b6723f6
+
+./.git/objects/b8:
+total 108
+drwxrwxr-x   2 ubuntu ubuntu   4096 Jan 26 16:41 .
+drwxrwxr-x+ 171 ubuntu ubuntu   4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 100877 Jan 28 18:22 d1b75fde67a9662ee451da54ad00409dc6e356
+
+./.git/objects/b9:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  367 Jan 28 18:22 9609c00ed4540ff12eb3d264eb998ed9fa18fd
+
+./.git/objects/ba:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 9951 Jan 28 18:22 4c67c04d878a7d1bd68df1decef9822852d6fb
+
+./.git/objects/bb:
+total 28
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu   754 Jan 26 16:41 288d472b00948a91cfeddf053f3e8c1c4af370
+-r--r--r--   1 ubuntu ubuntu 15710 Jan 28 18:22 d5d72eeb1d0901ada670ec2edec603743e677f
+
+./.git/objects/bc:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  142 Jan 28 18:22 fffa5d765d8ea193f7e7978ac342654cfcafe6
+
+./.git/objects/bd:
+total 32
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 6490 Jan 28 18:22 0d9963c51acdd6c04bb4fdff4e45b0b5d61a06
+-r--r--r--   1 ubuntu ubuntu 6642 Jan 28 18:22 c677e339b991821d3d3ee4658e8f6654205dff
+-r--r--r--   1 ubuntu ubuntu  471 Jan 28 18:22 e73413e2d321681d7d3c33c73169a542417a08
+-r--r--r--   1 ubuntu ubuntu  104 Jan 28 18:22 f69b989e73831ab2b76a36036cf51d6f28c902
+
+./.git/objects/bf:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 6516 Jan 28 18:22 ebafc489f71df403b0b060bdfc7843051c665c
+
+./.git/objects/c0:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  142 Jan 28 18:22 f92a82d3d24c611d1759fd42010ea06dc774cc
+
+./.git/objects/c1:
+total 24
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 3661 Jan 28 18:22 5b5cce6c4ce54accbf989dc421a1ab086938f2
+-r--r--r--   1 ubuntu ubuntu 8540 Jan 28 18:22 cc6499747f2f766d13c89f08d7cf80698dddce
+
+./.git/objects/c2:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 4596 Jan 28 18:22 84ccfee4cae7e0aa5525756f4a56e4c32291d9
+
+./.git/objects/c3:
+total 8852
+drwxrwxr-x   2 ubuntu ubuntu    4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu    4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu    3496 Jan 28 18:22 12893a7cebd62a3ff348026dbab1de3edbc519
+-r--r--r--   1 ubuntu ubuntu     273 Jan 28 18:22 135afecb386e62f494500a32259047e3f335bb
+-r--r--r--   1 ubuntu ubuntu    9979 Jan 28 18:22 28550c9b5572066377a369b88045d42c6be466
+-r--r--r--   1 ubuntu ubuntu 9035659 Jan 28 18:22 e094de607ec65602dc9ab4da8bedd02da4cdd0
+
+./.git/objects/c5:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  469 Jan 28 18:22 4581af166aa9158010d32232ca2b7bb9428e68
+
+./.git/objects/c6:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 2482 Jan 28 18:22 c1d7ad35598c708d8b9241a4381fc59e688a26
+
+./.git/objects/c7:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 8235 Jan 28 18:22 714580e64c86c91d09293d47503dc3d7d2f4ca
+
+./.git/objects/c9:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 4209 Jan 28 18:22 2b2aa90ab16b94928e7dce80414352054de6cb
+
+./.git/objects/ca:
+total 28
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 2140 Jan 26 16:41 15ab75167e7da0566890d7a2c0c4a54e0a25ed
+-r--r--r--   1 ubuntu ubuntu 8116 Jan 28 18:22 1b40f9ba532cad715ac18370e1d864e96181bd
+-r--r--r--   1 ubuntu ubuntu 4992 Jan 28 18:22 a3551cdb6b11237cb259ee1e12ea27b3d7d693
+
+./.git/objects/cc:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 5298 Jan 28 18:22 41ae1a057dab8af30920abf2a8056160f5afc8
+
+./.git/objects/ce:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 26 16:41 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 11269 Jan 26 16:41 8872ddbde6a356f4524b34ed80462e877e33bb
+
+./.git/objects/cf:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 5846 Jan 28 18:22 b5a28e902cfefe180af1993b778e78062eef83
+
+./.git/objects/d2:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 4764 Jan 28 18:22 043d186ca7880905a03db8d31ae569342e69cb
+
+./.git/objects/d3:
+total 24
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 13345 Jan 28 18:22 d158b5fa6eb287b57b58180e17f355ae4d0628
+
+./.git/objects/d4:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  192 Jan 28 18:22 32d705e6c093573a3cacb78775b6bc4d769901
+
+./.git/objects/d5:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 11079 Jan 28 18:22 2e07490e80d4057091d3b13e18e7446e870a95
+
+./.git/objects/d7:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 6527 Jan 28 18:22 dafa4efab59354c375b03f44d24fc6bfdc5d18
+
+./.git/objects/d8:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 3609 Jan 28 18:22 0508185c54c346abc7f1bbc40fa9d2ddc98823
+
+./.git/objects/d9:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 3124 Jan 28 18:22 a643c30b0177adf50ce33ee1856fc8d0d464ca
+
+./.git/objects/da:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu   53 Jan 28 18:22 e65caafe47259506aad0413b57f1be4240ffdc
+
+./.git/objects/dc:
+total 32
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 8383 Jan 28 18:22 3d56fe42517620293058486fcf480c47e3eefe
+-r--r--r--   1 ubuntu ubuntu 4573 Jan 28 18:22 e0a94883f8fa5ac67d6bbd000cf669c5798af5
+-r--r--r--   1 ubuntu ubuntu 1449 Jan 26 16:41 fdfbfdb90092db64f7cbac84a3d84dcd7a5255
+
+./.git/objects/de:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 6867 Jan 28 18:22 f80a96fac877c91cf1a0736ab185471a5f21e4
+
+./.git/objects/df:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 8389 Jan 28 18:22 d9a7122f1d6ded400fd9914f73081f89009e6f
+
+./.git/objects/e2:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 10325 Jan 28 18:22 a2d54a8e1505876d0dc0f18aee4a8be40ce77a
+
+./.git/objects/e3:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  134 Jan 26 16:42 d177059a3653d6d4aa96e89f89daa5cd3aabf3
+-r--r--r--   1 ubuntu ubuntu   55 Jan 28 18:22 dd2e92f31ca34a5d04c6c5bd62c64ef7fa8ade
+
+./.git/objects/e5:
+total 28
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  7517 Jan 28 18:22 e6fb9ae1bddc39bbc38b5d54f0f10d6d81019e
+-r--r--r--   1 ubuntu ubuntu 10819 Jan 28 18:22 ef2b2f27ae46ee7eec02adfd52121888438c13
+
+./.git/objects/e8:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 3162 Jan 26 16:41 0b57864493bac1563f7c356c1d75c8e04f146b
+
+./.git/objects/ea:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 5266 Jan 28 18:22 575ba8cb80990c91bce0fd3cb88b1500b8e6d9
+
+./.git/objects/ec:
+total 24
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 8449 Jan 28 18:22 2fd3bbb89c7f5ff36f561ac484aeb4d8bbf6f5
+-r--r--r--   1 ubuntu ubuntu 2262 Jan 28 18:22 3491488bc2be522ff303d68b2aa95a47a0fd4b
+
+./.git/objects/ed:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 8358 Jan 28 18:22 20b227fa591887fdefb478e5e4fe9f322848f8
+
+./.git/objects/f4:
+total 16
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 4504 Jan 28 18:22 7276461a1354469e141141eac2b97f216028cf
+
+./.git/objects/f6:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 11457 Jan 28 18:22 e303bba64b7df27a84de53d151cc7b97e14d93
+
+./.git/objects/f7:
+total 24
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 10510 Jan 28 18:22 19ff007c34af75e86cef252fd0797a0d4ce258
+-r--r--r--   1 ubuntu ubuntu   165 Jan 26 16:42 5cf32bd415828a09bc40818c815feaf4975dcc
+
+./.git/objects/f8:
+total 12
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu  139 Jan 28 18:22 91ed6252bfef2bdb0b73c804e9b47d336b76b6
+
+./.git/objects/fa:
+total 20
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 1348 Jan 28 18:22 1827d5a20376741c6db321d40a2b33f225638d
+-r--r--r--   1 ubuntu ubuntu 6995 Jan 28 18:22 41d0160125cff483b7bc7bbecd4c9294d51c3c
+
+./.git/objects/fc:
+total 36
+drwxrwxr-x   2 ubuntu ubuntu  4096 Jan 28 18:22 .
+drwxrwxr-x+ 171 ubuntu ubuntu  4096 Jan 28 18:22 ..
+-r--r--r--   1 ubuntu ubuntu 16755 Jan 28 18:22 121b917cefff47d4f9baeef4c6a0a136f35f0e
+-r--r--r--   1 ubuntu ubuntu   825 Jan 28 18:22 ba08ef0d66eee7014728f0bea78af65a8cfb5e
+-r--r--r--   1 ubuntu ubuntu  1939 Jan 28 18:22 d668b482576227e7dc2cb354dc77196d076ae4
+
+./.git/objects/info:
+total 8
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+
+./.git/objects/pack:
+total 8
+drwxrwxr-x   2 ubuntu ubuntu 4096 Jan 26 16:41 .
+drwxrwxr-x+ 171 ubuntu ubuntu 4096 Jan 28 18:22 ..
+
+./.git/refs:
+total 16
+drwxrwxr-x 4 ubuntu ubuntu 4096 Jan 26 16:41 .
+drwxrwxr-x+ 7 ubuntu ubuntu 4096 Feb  1 13:46 ..
+drwxrwxr-x 2 ubuntu ubuntu 4096 Jan 28 18:22 heads
+drwxrwxr-x 2 ubuntu ubuntu 4096 Jan 26 16:41 tags
+
+./.git/refs/heads:
+total 12
+drwxrwxr-x 2 ubuntu ubuntu 4096 Jan 28 18:22 .
+drwxrwxr-x+ 4 ubuntu ubuntu 4096 Jan 26 16:41 ..
+-rw-rw-r-- 1 ubuntu ubuntu   41 Jan 28 18:22 main
+
+./.git/refs/tags:
+total 8
+drwxrwxr-x 2 ubuntu ubuntu 4096 Jan 26 16:41 .
+drwxrwxr-x+ 4 ubuntu ubuntu 4096 Jan 26 16:41 ..
+
+./assets:
+total 10300
+drwxrwxr-x 4 ubuntu ubuntu    4096 Feb  1 00:14 .
+drwxrwxr-x+ 4 ubuntu ubuntu    4096 Feb  1 15:38 ..
+-rw-rw-r-- 1 ubuntu ubuntu  103285 Jan 28 19:05 Backgound 3.png
+-rw-rw-r-- 1 ubuntu ubuntu  156572 Jan 28 19:05 Background1.png
+-rw-rw-r-- 1 ubuntu ubuntu   70377 Jan 28 19:05 Background2.png
+-rw-rw-r-- 1 ubuntu ubuntu  649951 Jan 29 12:00 Menu.png
+-rw-rw-r-- 1 ubuntu ubuntu   10828 Feb 19  2017 chao.png
+drwxrwxr-x 5 ubuntu ubuntu    4096 Feb  1 00:13 inimgos
+-rw-rw-r-- 1 ubuntu ubuntu 9524888 Jan 27 14:57 music.wav
+drwxrwxr-x 5 ubuntu ubuntu    4096 Feb  1 13:37 players
+
+./assets/inimgos:
+total 20
+drwxrwxr-x 5 ubuntu ubuntu 4096 Feb  1 00:13 .
+drwxrwxr-x+ 4 ubuntu ubuntu 4096 Feb  1 00:14 ..
+drwxrwxr-x 2 ubuntu ubuntu 4096 Dec  6  2022 mago_evil
+drwxrwxrwx 2 ubuntu ubuntu 4096 Feb  1 00:22 minotaur_1boss
+drwxrwxr-x 5 ubuntu ubuntu 4096 Jan 31 23:38 skeletons
+
+./assets/inimgos/mago_evil:
+total 312
+drwxrwxr-x 2 ubuntu ubuntu  4096 Dec  6  2022 .
+drwxrwxr-x+ 5 ubuntu ubuntu  4096 Feb  1 00:13 ..
+-rw-rw-r-- 1 ubuntu ubuntu 28291 Dec  6  2022 Attack_1.png
+-rw-rw-r-- 1 ubuntu ubuntu 26968 Dec  6  2022 Attack_2.png
+-rw-rw-r-- 1 ubuntu ubuntu 21937 Dec  6  2022 Charge_1.png
+-rw-rw-r-- 1 ubuntu ubuntu 18378 Dec  6  2022 Charge_2.png
+-rw-rw-r-- 1 ubuntu ubuntu 20892 Dec  6  2022 Dead.png
+-rw-rw-r-- 1 ubuntu ubuntu 19974 Dec  6  2022 Hurt.png
+-rw-rw-r-- 1 ubuntu ubuntu 23761 Dec  6  2022 Idle.png
+-rw-rw-r-- 1 ubuntu ubuntu 25763 Dec  6  2022 Jump.png
+-rw-rw-r-- 1 ubuntu ubuntu 22707 Dec  6  2022 Magic_arrow.png
+-rw-rw-r-- 1 ubuntu ubuntu 30245 Dec  6  2022 Magic_sphere.png
+-rw-rw-r-- 1 ubuntu ubuntu 25841 Dec  6  2022 Run.png
+-rw-rw-r-- 1 ubuntu ubuntu 23451 Dec  6  2022 Walk.png
+
+./assets/inimgos/minotaur_1boss:
+total 148
+drwxrwxrwx 2 ubuntu ubuntu  4096 Feb  1 00:22 .
+drwxrwxr-x+ 5 ubuntu ubuntu  4096 Feb  1 00:13 ..
+-rw-rw-rw- 1 ubuntu ubuntu 27659 Nov 20  2024 Attack.png
+-rw-rw-rw- 1 ubuntu ubuntu 26165 Nov 20  2024 Dead.png
+-rw-rw-rw- 1 ubuntu ubuntu 22988 Nov 20  2024 Hurt.png
+-rw-rw-rw- 1 ubuntu ubuntu 25578 Nov 20  2024 Idle.png
+-rw-rw-rw- 1 ubuntu ubuntu 29202 Nov 20  2024 Walk.png
+
+./assets/inimgos/skeletons:
+total 20
+drwxrwxr-x 5 ubuntu ubuntu 4096 Jan 31 23:38 .
+drwxrwxr-x+ 5 ubuntu ubuntu 4096 Feb  1 00:13 ..
+drwxrwxr-x 2 ubuntu ubuntu 4096 Feb  1 00:13 Skeleton_Archer
+drwxrwxr-x 2 ubuntu ubuntu 4096 Feb  1 00:11 Skeleton_Spearman
+drwxrwxr-x 2 ubuntu ubuntu 4096 Dec 26  2022 Skeleton_Warrior
+
+./assets/inimgos/skeletons/Skeleton_Archer:
+total 276
+drwxrwxr-x 2 ubuntu ubuntu  4096 Feb  1 00:13 .
+drwxrwxr-x+ 5 ubuntu ubuntu  4096 Jan 31 23:38 ..
+-rw-rw-r-- 1 ubuntu ubuntu 17827 Nov 16  2022 Arrow.png
+-rw-rw-r-- 1 ubuntu ubuntu 23511 Nov 16  2022 Attack_1.png
+-rw-rw-r-- 1 ubuntu ubuntu 22502 Nov 16  2022 Attack_2.png
+-rw-rw-r-- 1 ubuntu ubuntu 22337 Nov 16  2022 Attack_3.png
+-rw-rw-r-- 1 ubuntu ubuntu 23048 Nov 16  2022 Dead.png
+-rw-rw-r-- 1 ubuntu ubuntu 24688 Nov 16  2022 Evasion.png
+-rw-rw-r-- 1 ubuntu ubuntu 20113 Nov 16  2022 Hurt.png
+-rw-rw-r-- 1 ubuntu ubuntu 22199 Nov 16  2022 Idle.png
+-rw-rw-r-- 1 ubuntu ubuntu 27839 Nov 16  2022 Shot_1.png
+-rw-rw-r-- 1 ubuntu ubuntu 27084 Nov 16  2022 Shot_2.png
+-rw-rw-r-- 1 ubuntu ubuntu 24135 Nov 16  2022 Walk.png
+
+./assets/inimgos/skeletons/Skeleton_Spearman:
+total 244
+drwxrwxr-x 2 ubuntu ubuntu  4096 Feb  1 00:11 .
+drwxrwxr-x+ 5 ubuntu ubuntu  4096 Jan 31 23:38 ..
+-rw-rw-r-- 1 ubuntu ubuntu 21486 Nov 16  2022 Attack_1.png
+-rw-rw-r-- 1 ubuntu ubuntu 21268 Nov 16  2022 Attack_2.png
+-rw-rw-r-- 1 ubuntu ubuntu 22101 Nov 16  2022 Dead.png
+-rw-rw-r-- 1 ubuntu ubuntu 23448 Nov 16  2022 Fall.png
+-rw-rw-r-- 1 ubuntu ubuntu 21422 Nov 16  2022 Hurt.png
+-rw-rw-r-- 1 ubuntu ubuntu 20796 Nov 16  2022 Idle.png
+-rw-rw-r-- 1 ubuntu ubuntu 20126 Nov 16  2022 Protect.png
+-rw-rw-r-- 1 ubuntu ubuntu 22804 Nov 16  2022 Run+attack.png
+-rw-rw-r-- 1 ubuntu ubuntu 24188 Nov 16  2022 Run.png
+-rw-rw-r-- 1 ubuntu ubuntu 23953 Nov 16  2022 Walk.png
+
+./assets/inimgos/skeletons/Skeleton_Warrior:
+total 264
+drwxrwxr-x 2 ubuntu ubuntu  4096 Dec 26  2022 .
+drwxrwxr-x+ 5 ubuntu ubuntu  4096 Jan 31 23:38 ..
+-rw-rw-r-- 1 ubuntu ubuntu 25208 Nov 16  2022 Attack_1.png
+-rw-rw-r-- 1 ubuntu ubuntu 26350 Nov 16  2022 Attack_2.png
+-rw-rw-r-- 1 ubuntu ubuntu 23167 Nov 16  2022 Attack_3.png
+-rw-rw-r-- 1 ubuntu ubuntu 23075 Nov 16  2022 Dead.png
+-rw-rw-r-- 1 ubuntu ubuntu 20663 Nov 16  2022 Hurt.png
+-rw-rw-r-- 1 ubuntu ubuntu 22892 Nov 16  2022 Idle.png
+-rw-rw-r-- 1 ubuntu ubuntu 19635 Nov 16  2022 Protect.png
+-rw-rw-r-- 1 ubuntu ubuntu 27074 Nov 16  2022 Run+attack.png
+-rw-rw-r-- 1 ubuntu ubuntu 27055 Nov 16  2022 Run.png
+-rw-rw-r-- 1 ubuntu ubuntu 24946 Nov 16  2022 Walk.png
+
+./assets/players:
+total 20
+drwxrwxr-x 5 ubuntu ubuntu 4096 Feb  1 13:37 .
+drwxrwxr-x+ 4 ubuntu ubuntu 4096 Feb  1 00:14 ..
+drwxrwxr-x 2 ubuntu ubuntu 4096 Dec  6  2022 player_1
+drwxrwxr-x 2 ubuntu ubuntu 4096 Dec  6  2022 player_2
+drwxrwxr-x 2 ubuntu ubuntu 4096 Mar  7  2023 player_3
+
+./assets/players/player_1:
+total 280
+drwxrwxr-x 2 ubuntu ubuntu  4096 Dec  6  2022 .
+drwxrwxr-x+ 5 ubuntu ubuntu  4096 Feb  1 13:37 ..
+-rw-rw-r-- 1 ubuntu ubuntu 21164 Dec  6  2022 Attack_1.png
+-rw-rw-r-- 1 ubuntu ubuntu 21168 Dec  6  2022 Attack_2.png
+-rw-rw-r-- 1 ubuntu ubuntu 20692 Dec  6  2022 Charge.png
+-rw-rw-r-- 1 ubuntu ubuntu 20806 Dec  6  2022 Dead.png
+-rw-rw-r-- 1 ubuntu ubuntu 24269 Dec  6  2022 Fireball.png
+-rw-rw-r-- 1 ubuntu ubuntu 31764 Dec  6  2022 Flame_jet.png
+-rw-rw-r-- 1 ubuntu ubuntu 19486 Dec  6  2022 Hurt.png
+-rw-rw-r-- 1 ubuntu ubuntu 21270 Dec  6  2022 Idle.png
+-rw-rw-r-- 1 ubuntu ubuntu 25442 Dec  6  2022 Jump.png
+-rw-rw-r-- 1 ubuntu ubuntu 23274 Dec  6  2022 Run.png
+-rw-rw-r-- 1 ubuntu ubuntu 20570 Dec  6  2022 Walk.png
+
+./assets/players/player_2:
+total 284
+drwxrwxr-x 2 ubuntu ubuntu  4096 Dec  6  2022 .
+drwxrwxr-x+ 5 ubuntu ubuntu  4096 Feb  1 13:37 ..
+-rw-rw-r-- 1 ubuntu ubuntu 30121 Dec  6  2022 Attack_1.png
+-rw-rw-r-- 1 ubuntu ubuntu 23426 Dec  6  2022 Attack_2.png
+-rw-rw-r-- 1 ubuntu ubuntu 20144 Dec  6  2022 Charge.png
+-rw-rw-r-- 1 ubuntu ubuntu 21373 Dec  6  2022 Dead.png
+-rw-rw-r-- 1 ubuntu ubuntu 19327 Dec  6  2022 Hurt.png
+-rw-rw-r-- 1 ubuntu ubuntu 23700 Dec  6  2022 Idle.png
+-rw-rw-r-- 1 ubuntu ubuntu 24235 Dec  6  2022 Jump.png
+-rw-rw-r-- 1 ubuntu ubuntu 22426 Dec  6  2022 Light_ball.png
+-rw-rw-r-- 1 ubuntu ubuntu 31696 Dec  6  2022 Light_charge.png
+-rw-rw-r-- 1 ubuntu ubuntu 24847 Dec  6  2022 Run.png
+-rw-rw-r-- 1 ubuntu ubuntu 22370 Dec  6  2022 Walk.png
+
+./assets/players/player_3:
+total 244
+drwxrwxr-x 2 ubuntu ubuntu  4096 Mar  7  2023 .
+drwxrwxr-x+ 5 ubuntu ubuntu  4096 Feb  1 13:37 ..
+-rw-rw-r-- 1 ubuntu ubuntu 23183 Feb  9  2023 Attack_1.png
+-rw-rw-r-- 1 ubuntu ubuntu 20723 Feb  9  2023 Attack_2.png
+-rw-rw-r-- 1 ubuntu ubuntu 21298 Feb  9  2023 Attack_3.png
+-rw-rw-r-- 1 ubuntu ubuntu 24172 Feb  9  2023 Dead.png
+-rw-rw-r-- 1 ubuntu ubuntu 19460 Feb  9  2023 Hurt.png
+-rw-rw-r-- 1 ubuntu ubuntu 21167 Feb  9  2023 Idle.png
+-rw-rw-r-- 1 ubuntu ubuntu 24998 Feb  9  2023 Jump.png
+-rw-rw-r-- 1 ubuntu ubuntu 19673 Feb  9  2023 Protect.png
+-rw-rw-r-- 1 ubuntu ubuntu 23622 Feb  9  2023 Run.png
+-rw-rw-r-- 1 ubuntu ubuntu 22384 Feb  9  2023 Walk.png
